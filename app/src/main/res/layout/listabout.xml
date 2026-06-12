@@ -76,8 +76,8 @@
         android:textStyle="italic" />
     
 
-<TextView android:text="TEST" android:id="@+id/TextView02" android:layout_height="wrap_content" android:layout_width="fill_parent" android:textStyle="bold"></TextView>
-<Button android:text="Rate this application" android:id="@+id/Button01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"></Button>
+<TextView android:id="@+id/TextView02" android:layout_height="wrap_content" android:layout_width="match_parent" android:textStyle="bold"></TextView>
+<Button android:text="@string/rate_app" android:id="@+id/Button01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"></Button>
 
 <TextView
     android:id="@+id/TextView05"
