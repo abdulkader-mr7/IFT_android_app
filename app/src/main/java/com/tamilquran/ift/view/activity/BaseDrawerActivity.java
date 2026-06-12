@@ -7,6 +7,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.FrameLayout;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
@@ -48,6 +49,22 @@ public abstract class BaseDrawerActivity extends BaseActivity
 
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    return;
+                }
+                if (allowExitDialog && shouldConfirmExit()) {
+                    DialogUtils.showExitDialog(BaseDrawerActivity.this,
+                            BaseDrawerActivity.this::finishAffinity);
+                    return;
+                }
+                finish();
+            }
+        });
     }
 
     protected void inflateContent(int layoutResId) {
@@ -63,19 +80,6 @@ public abstract class BaseDrawerActivity extends BaseActivity
         boolean handled = navigationController.onNavigationItemSelected(item.getItemId());
         drawerLayout.closeDrawer(GravityCompat.START);
         return handled;
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START);
-            return;
-        }
-        if (allowExitDialog && shouldConfirmExit()) {
-            DialogUtils.showExitDialog(this, this::finishAffinity);
-        } else {
-            super.onBackPressed();
-        }
     }
 
     protected boolean shouldConfirmExit() {
