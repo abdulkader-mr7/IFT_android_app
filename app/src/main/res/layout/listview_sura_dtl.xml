@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="right"
         android:gravity="right"
-        android:textColor="#000000"
+        android:textColor="@color/ift_text_primary"
         />
 
     <TextView
@@ -19,6 +19,6 @@
         android:layout_height="wrap_content"
         android:layout_gravity="left"
         android:gravity="left"
-        android:textColor="#000000"
+        android:textColor="@color/ift_text_primary"
         />
 </LinearLayout>

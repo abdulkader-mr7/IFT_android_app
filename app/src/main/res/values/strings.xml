@@ -2,7 +2,7 @@
     <string name="app_name">IFT</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
-    <string name="action_settings">Settings</string>
+    <string name="action_settings">அமைப்புகள்</string>
     <string name="exit_dialog_title">Leave Application?</string>
     <string name="exit_dialog_message">Are you sure you want to leave IFT App?</string>
     <string name="yes">YES</string>
@@ -13,12 +13,12 @@
     <string name="loading">Loading… Please wait…</string>
     <string name="search_empty">தேடவேண்டிய சொல் ?</string>
     <string name="search_not_found">தேடிய சொல் கிடைக்கவில்லை.</string>
-    <string name="bookmark_saved">Bookmark saved</string>
-    <string name="added_favourite">Added to Favourites</string>
-    <string name="deleted">Deleted</string>
-    <string name="copied">Copied</string>
-    <string name="no_bookmark">No Bookmark available. Press and hold on Ayah to save Bookmark.</string>
-    <string name="ayah_hint">Press and hold on to the Ayah for more Options.</string>
+    <string name="bookmark_saved">புத்தகக்குறி சேமிக்கப்பட்டது</string>
+    <string name="added_favourite">பிடித்தவையில் சேர்க்கப்பட்டது</string>
+    <string name="deleted">நீக்கப்பட்டது</string>
+    <string name="copied">நகலெடுக்கப்பட்டது</string>
+    <string name="no_bookmark">புத்தகக்குறி இல்லை. ஆயத்தை நீண்ட நேரம் அழுத்தி புத்தகக்குறி சேமிக்கவும்.</string>
+    <string name="ayah_hint">மேலும் விருப்பங்களுக்கு ஆயத்தை நீண்ட நேரம் அழுத்தவும்.</string>
     <string name="sura_range_error">Sura No. must be from 1 to 114.</string>
     <string name="splash_greeting">அஸ்ஸலாமு அலைக்கும்.</string>
     <string name="storage_error">There is not enough internal disk space available. Requires at least 20 MB.</string>
@@ -29,10 +29,53 @@
     <string name="no_new_books">No new books are available.</string>
     <string name="new_issues_available">New Issues are available to download.</string>
     <string name="no_new_issues">No new Issues are available.</string>
-    <string name="empty_favorites">No favorites yet.</string>
+    <string name="empty_favorites">பிடித்தவை இல்லை.</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="cd_download_book">Download book</string>
     <string name="cd_delete_book">Delete downloaded book</string>
     <string name="cd_nav_drawer">Open navigation menu</string>
-    <string name="rate_app">Rate this application</string>
+    <string name="rate_app">இந்த பயன்பாட்டை மதிப்பிடுங்கள்</string>
+
+    <!-- Menus -->
+    <string name="menu_quick_search">விரைவு தேடல்</string>
+    <string name="menu_goto_bookmark">புக்மார்க்கிற்கு செல்</string>
+    <string name="menu_add">சேர்</string>
+    <string name="menu_delete">நீக்கு</string>
+    <string name="menu_go_to">அங்கு செல்</string>
+    <string name="menu_share">பகிர்</string>
+    <string name="menu_copy">நகலெடு</string>
+    <string name="menu_bookmark">புத்தகக்குறி</string>
+    <string name="menu_favourite">பிடித்தவை</string>
+    <string name="menu_prev">முந்தைய</string>
+    <string name="menu_next">அடுத்து</string>
+    <string name="menu_settings">அமைப்புகள்</string>
+    <string name="menu_refresh">புதுப்பி</string>
+    <string name="menu_contact_us">தொடர்பு கொள்ளுங்கள்</string>
+    <string name="menu_rate_app">பயன்பாட்டை மதிப்பிடுங்கள்</string>
+    <string name="menu_google_play_books">கூகுள் பிளே புத்தகங்கள்</string>
+    <string name="menu_action_title">செயல்கள்</string>
+    <string name="menu_enter_sura_ayah">ஸூரா மற்றும் ஆயத் எண்</string>
+    <string name="menu_share_with">பகிர்</string>
+    <string name="share_empty">பகிர எதுவும் இல்லை.</string>
+    <string name="share_no_apps">பகிர்வதற்கான பயன்பாடு கிடைக்கவில்லை.</string>
+
+    <string-array name="verse_actions">
+        <item>புத்தகக்குறி</item>
+        <item>பிடித்தவை</item>
+        <item>பகிர்</item>
+        <item>நகலெடு</item>
+    </string-array>
+
+    <string-array name="favorite_actions">
+        <item>நீக்கு</item>
+        <item>அங்கு செல்</item>
+        <item>பகிர்</item>
+        <item>நகலெடு</item>
+    </string-array>
+
+    <string-array name="search_result_actions">
+        <item>பிடித்தவை</item>
+        <item>பகிர்</item>
+        <item>நகலெடு</item>
+    </string-array>
 </resources>

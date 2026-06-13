@@ -26,7 +26,9 @@
     android:layout_height="match_parent"
     android:singleLine="true"
     android:hint="தேடவேண்டிய சொல்(தமிழில்)"
-    android:background="#b3fbb1"
+    android:background="@color/ift_search_field_bg"
+    android:textColor="@color/ift_text_primary"
+    android:textColorHint="@color/ift_text_secondary"
     android:layout_weight="1.03">
 </EditText>
 <Button android:text="தேடுக" android:id="@+id/BSearch" android:padding="0dip"  android:layout_height="wrap_content" android:layout_width="60dip" android:layout_gravity="center"

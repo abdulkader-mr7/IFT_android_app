@@ -6,4 +6,8 @@ package com.tamilquran.ift.model;
  */
 public interface Callback<T> {
     void onResult(T result);
+
+    default void onError(Throwable error) {
+        // Optional — override to show UI feedback.
+    }
 }

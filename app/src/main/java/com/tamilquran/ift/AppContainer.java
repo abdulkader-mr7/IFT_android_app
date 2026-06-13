@@ -12,16 +12,14 @@ public final class AppContainer {
 
     private static AppContainer instance;
 
+    private final Context appContext;
     private final ExecutorService ioExecutor;
-    private final QuranRepository quranRepository;
-    private final BookCatalogRepository bookCatalogRepository;
+    private QuranRepository quranRepository;
+    private BookCatalogRepository bookCatalogRepository;
 
     private AppContainer(Context context) {
-        // Single thread: serialises DB work so a write always completes before
-        // a following read, and keeps SQLite access off the UI thread.
+        this.appContext = context.getApplicationContext();
         ioExecutor = Executors.newSingleThreadExecutor();
-        quranRepository = new QuranRepository(context, ioExecutor);
-        bookCatalogRepository = new BookCatalogRepository(context);
     }
 
     public static synchronized AppContainer getInstance(Context context) {
@@ -36,10 +34,16 @@ public final class AppContainer {
     }
 
     public QuranRepository getQuranRepository() {
+        if (quranRepository == null) {
+            quranRepository = new QuranRepository(appContext, ioExecutor);
+        }
         return quranRepository;
     }
 
     public BookCatalogRepository getBookCatalogRepository() {
+        if (bookCatalogRepository == null) {
+            bookCatalogRepository = new BookCatalogRepository(appContext);
+        }
         return bookCatalogRepository;
     }
 }

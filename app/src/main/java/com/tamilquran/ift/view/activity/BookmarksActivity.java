@@ -26,6 +26,8 @@ import com.tamilquran.ift.model.entity.VerseRow;
 import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.view.adapter.VerseListAdapter;
 
+import com.tamilquran.ift.utils.ShareUtils;
+
 import java.util.List;
 
 public class BookmarksActivity extends BaseDrawerActivity {
@@ -70,6 +72,22 @@ public class BookmarksActivity extends BaseDrawerActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        PreferencesRepository.DisplaySettings latest =
+                AppContainer.getInstance(this).getQuranRepository()
+                        .getPreferencesRepository().getDisplaySettings();
+        if (latest.tamilFontSize != displaySettings.tamilFontSize
+                || latest.arabicFontSize != displaySettings.arabicFontSize
+                || latest.showArabic != displaySettings.showArabic
+                || latest.showTamil != displaySettings.showTamil) {
+            displaySettings = latest;
+            adapter.setFontSizes(latest.tamilFontSize, latest.arabicFontSize);
+            reloadFavorites();
+        }
+    }
+
+    @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.bookmarksmenu, menu);
         return true;
@@ -85,15 +103,26 @@ public class BookmarksActivity extends BaseDrawerActivity {
     }
 
     private void reloadFavorites() {
-        bookmarkController.loadFavoritesAsync(rows -> {
-            if (isFinishing()) {
-                return;
+        bookmarkController.loadFavoritesAsync(new com.tamilquran.ift.model.Callback<List<VerseRow>>() {
+            @Override
+            public void onResult(List<VerseRow> rows) {
+                if (isFinishing()) {
+                    return;
+                }
+                favorites = rows;
+                adapter.submitList(rows);
+                View empty = findViewById(R.id.empty_favorites);
+                if (empty != null) {
+                    empty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
+                }
             }
-            favorites = rows;
-            adapter.submitList(rows);
-            View empty = findViewById(R.id.empty_favorites);
-            if (empty != null) {
-                empty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
+
+            @Override
+            public void onError(Throwable error) {
+                if (!isFinishing()) {
+                    Toast.makeText(BookmarksActivity.this,
+                            "Failed to load favorites", Toast.LENGTH_LONG).show();
+                }
             }
         });
     }
@@ -103,7 +132,7 @@ public class BookmarksActivity extends BaseDrawerActivity {
         EditText suraInput = dialogView.findViewById(R.id.surano);
         EditText ayahInput = dialogView.findViewById(R.id.ayahno);
         new AlertDialog.Builder(this)
-                .setTitle("Enter Sura & Ayah No.")
+                .setTitle(R.string.menu_enter_sura_ayah)
                 .setView(dialogView)
                 .setPositiveButton(R.string.ok, (dialog, which) -> {
                     SuraController.QuickGotoResult result = bookmarkController.validateManualFavorite(
@@ -114,9 +143,24 @@ public class BookmarksActivity extends BaseDrawerActivity {
                         Toast.makeText(this, result.error, Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    bookmarkController.addFavorite(result.sura, result.ayah);
-                    Toast.makeText(this, R.string.added_favourite, Toast.LENGTH_SHORT).show();
-                    reloadFavorites();
+                    bookmarkController.addFavoriteAsync(result.sura, result.ayah, new com.tamilquran.ift.model.Callback<Void>() {
+                        @Override
+                        public void onResult(Void ignored) {
+                            if (!isFinishing()) {
+                                Toast.makeText(BookmarksActivity.this,
+                                        R.string.added_favourite, Toast.LENGTH_SHORT).show();
+                                reloadFavorites();
+                            }
+                        }
+
+                        @Override
+                        public void onError(Throwable error) {
+                            if (!isFinishing()) {
+                                Toast.makeText(BookmarksActivity.this,
+                                        "Failed to save favorite", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    });
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
@@ -124,16 +168,31 @@ public class BookmarksActivity extends BaseDrawerActivity {
 
     private void showFavoriteActions(VerseRow row) {
         new AlertDialog.Builder(this)
-                .setTitle("Action")
-                .setItems(new String[]{"Delete", "Go To", "Share", "Copy"}, (dialog, which) -> {
+                .setTitle(R.string.menu_action_title)
+                .setItems(R.array.favorite_actions, (dialog, which) -> {
                     switch (which) {
                         case 0:
-                            bookmarkController.removeFavorite(row.sura, row.ayah);
-                            Toast.makeText(this, R.string.deleted, Toast.LENGTH_SHORT).show();
-                            reloadFavorites();
+                            bookmarkController.removeFavoriteAsync(row.sura, row.ayah, new com.tamilquran.ift.model.Callback<Void>() {
+                                @Override
+                                public void onResult(Void ignored) {
+                                    if (!isFinishing()) {
+                                        Toast.makeText(BookmarksActivity.this,
+                                                R.string.deleted, Toast.LENGTH_SHORT).show();
+                                        reloadFavorites();
+                                    }
+                                }
+
+                                @Override
+                                public void onError(Throwable error) {
+                                    if (!isFinishing()) {
+                                        Toast.makeText(BookmarksActivity.this,
+                                                "Failed to delete favorite", Toast.LENGTH_SHORT).show();
+                                    }
+                                }
+                            });
                             break;
                         case 1:
-                            navigationController.openSuraDetail(row.sura, row.ayah);
+                            navigationController.openSuraDetailAtAyah(row.sura, row.ayah);
                             break;
                         case 2:
                             bookmarkController.getCopyTextAsync(row.sura, row.ayah, this::shareText);
@@ -149,10 +208,7 @@ public class BookmarksActivity extends BaseDrawerActivity {
     }
 
     private void shareText(String text) {
-        Intent intent = new Intent(Intent.ACTION_SEND);
-        intent.setType("text/plain");
-        intent.putExtra(Intent.EXTRA_TEXT, text);
-        startActivity(Intent.createChooser(intent, "Share with"));
+        ShareUtils.shareText(this, text);
     }
 
     private void copyText(String text) {

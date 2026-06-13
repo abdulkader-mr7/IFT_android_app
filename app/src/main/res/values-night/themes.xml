@@ -5,6 +5,23 @@
         <item name="colorPrimaryContainer">@color/ift_purple</item>
         <item name="colorSecondary">@color/ift_green</item>
         <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSurface">@color/ift_surface</item>
+        <item name="colorOnSurface">@color/ift_text_primary</item>
+        <item name="android:colorBackground">@color/ift_background</item>
+        <item name="android:textColorPrimary">@color/ift_text_primary</item>
+        <item name="android:textColorSecondary">@color/ift_text_secondary</item>
         <item name="android:statusBarColor">@color/ift_purple_dark</item>
+        <item name="android:navigationBarColor">@color/ift_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.IFT.PopupOverlay" parent="ThemeOverlay.Material3.Dark" />
+
+    <style name="TextAppearance.IFT.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/ift_accent_text</item>
+    </style>
+
+    <style name="TextAppearance.IFT.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/ift_text_primary</item>
     </style>
 </resources>

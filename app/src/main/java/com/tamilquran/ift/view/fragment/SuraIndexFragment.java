@@ -22,11 +22,14 @@ import com.tamilquran.ift.AppContainer;
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.controller.NavigationController;
 import com.tamilquran.ift.controller.SuraController;
+import com.tamilquran.ift.model.Callback;
 import com.tamilquran.ift.model.entity.SuraHeader;
 import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.model.repository.QuranRepository;
 import com.tamilquran.ift.view.activity.MainActivity;
 import com.tamilquran.ift.view.adapter.SuraListAdapter;
+
+import java.util.List;
 
 public class SuraIndexFragment extends BaseFragment {
 
@@ -61,9 +64,20 @@ public class SuraIndexFragment extends BaseFragment {
                 displaySettings.tamilFontSize
         );
         recyclerView.setAdapter(adapter);
-        suraController.loadSuraHeadersAsync(headers -> {
-            if (isAdded()) {
-                adapter.submitList(headers);
+        suraController.loadSuraHeadersAsync(new Callback<List<SuraHeader>>() {
+            @Override
+            public void onResult(List<SuraHeader> headers) {
+                if (isAdded()) {
+                    adapter.submitList(headers);
+                }
+            }
+
+            @Override
+            public void onError(Throwable error) {
+                if (isAdded()) {
+                    Toast.makeText(requireContext(),
+                            "Failed to load sura list", Toast.LENGTH_LONG).show();
+                }
             }
         });
         requireActivity().addMenuProvider(new MenuProvider() {
@@ -95,7 +109,7 @@ public class SuraIndexFragment extends BaseFragment {
         EditText ayahInput = dialogView.findViewById(R.id.ayahno);
 
         new AlertDialog.Builder(requireContext())
-                .setTitle("Enter Sura & Ayah No.")
+                .setTitle(R.string.menu_enter_sura_ayah)
                 .setView(dialogView)
                 .setPositiveButton(R.string.ok, (dialog, which) -> {
                     SuraController.QuickGotoResult result = suraController.validateQuickGoto(

@@ -28,8 +28,16 @@ public class BookmarkController {
         repository.runOnBackground(() -> repository.setFavorite(sura, ayah, true));
     }
 
+    public void addFavoriteAsync(int sura, int ayah, Callback<Void> callback) {
+        suraController.addFavoriteAsync(sura, ayah, callback);
+    }
+
+    public void removeFavoriteAsync(int sura, int ayah, Callback<Void> callback) {
+        suraController.removeFavoriteAsync(sura, ayah, callback);
+    }
+
     public SuraController.QuickGotoResult validateManualFavorite(String suraText, String ayahText) {
-        return suraController.validateQuickGoto(suraText, ayahText);
+        return suraController.validateFavoriteAyah(suraText, ayahText);
     }
 
     public void getCopyTextAsync(int sura, int ayah, Callback<String> callback) {

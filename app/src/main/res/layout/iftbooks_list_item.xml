@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
@@ -33,7 +34,7 @@
                 android:shadowDx="2"
                 android:shadowDy="2"
                 android:shadowRadius="1.5"
-                android:textColor="#FF0000" />
+        android:textColor="@color/ift_book_title" />
 
             <TextView
                 android:id="@+id/author"
@@ -45,7 +46,7 @@
                 android:shadowDx="2"
                 android:shadowDy="2"
                 android:shadowRadius="1.5"
-                android:textColor="#000066"
+                android:textColor="@color/ift_book_author"
                 android:textStyle="italic" />
 
             <TextView
@@ -58,7 +59,7 @@
                 android:shadowDx="2"
                 android:shadowDy="2"
                 android:shadowRadius="1.5"
-                android:textColor="#016417"
+                android:textColor="@color/ift_book_size"
                 android:textStyle="italic" />
 
             <LinearLayout
@@ -73,7 +74,8 @@
                     android:layout_height="wrap_content"
                     android:background="@android:color/transparent"
                     android:contentDescription="@string/cd_download_book"
-                    android:src="@mipmap/ic_file_download_black_36dp" />
+                    android:src="@mipmap/ic_file_download_black_36dp"
+                    app:tint="@color/ift_icon_tint" />
 
                 <ImageButton
                     android:id="@+id/deletebutton"
@@ -83,7 +85,8 @@
                     android:background="@android:color/transparent"
                     android:contentDescription="@string/cd_delete_book"
                     android:paddingLeft="30dp"
-                    android:src="@mipmap/ic_delete_forever_black_36dp" />
+                    android:src="@mipmap/ic_delete_forever_black_36dp"
+                    app:tint="@color/ift_icon_tint" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

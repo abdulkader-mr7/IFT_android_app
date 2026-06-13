@@ -3,11 +3,23 @@
     <color name="colorPrimary">#800080</color>
     <color name="colorPrimaryDark">#5A005A</color>
     <color name="colorAccent">#006600</color>
+
     <color name="ift_purple">#800080</color>
     <color name="ift_purple_dark">#5A005A</color>
     <color name="ift_purple_light">#B366B3</color>
     <color name="ift_green">#006600</color>
+
+    <color name="ift_background">#FFFFFFFF</color>
+    <color name="ift_surface">#FFFFFFFF</color>
     <color name="ift_text_primary">#FF000000</color>
+    <color name="ift_text_secondary">#FF424242</color>
+    <color name="ift_accent_text">#800080</color>
+    <color name="ift_bismillah">#800080</color>
     <color name="ift_highlight">#FFFFFF00</color>
     <color name="ift_divider">#FF0000FF</color>
+    <color name="ift_search_field_bg">#B3FBB1</color>
+    <color name="ift_book_title">#FF0000</color>
+    <color name="ift_book_author">#000066</color>
+    <color name="ift_book_size">#016417</color>
+    <color name="ift_icon_tint">#FF000000</color>
 </resources>

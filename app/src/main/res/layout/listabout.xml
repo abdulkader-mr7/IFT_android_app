@@ -19,7 +19,8 @@
         android:id="@+id/textView2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tamil Font Size :-" 
+        android:text="Tamil Font Size :-"
+        android:textColor="@color/ift_text_primary"
         android:textStyle="bold"  />
 
    <SeekBar android:id="@+id/seek"
@@ -31,13 +32,15 @@
 
     <TextView android:id="@+id/progress"
        	android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:textColor="@color/ift_text_primary" />
         
       <TextView
         android:id="@+id/textViewArabic"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Arabic Font Size :-" 
+        android:text="Arabic Font Size :-"
+        android:textColor="@color/ift_text_primary"
         android:textStyle="bold"  />
 
    <SeekBar android:id="@+id/seekArabic"
@@ -49,7 +52,8 @@
 
     <TextView android:id="@+id/progressArabic"
        	android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:textColor="@color/ift_text_primary" />
         
     
  
@@ -59,24 +63,27 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Show :-"
+        android:textColor="@color/ift_text_primary"
         android:textStyle="bold" />
 
     <Switch
         android:id="@+id/arabic_switch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Arabic Text       :" 
+        android:text="Arabic Text       :"
+        android:textColor="@color/ift_text_primary"
         android:textStyle="italic" />
 
     <Switch
         android:id="@+id/tamil_switch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tamil Translation :" 
+        android:text="Tamil Translation :"
+        android:textColor="@color/ift_text_primary"
         android:textStyle="italic" />
     
 
-<TextView android:id="@+id/TextView02" android:layout_height="wrap_content" android:layout_width="match_parent" android:textStyle="bold"></TextView>
+<TextView android:id="@+id/TextView02" android:layout_height="wrap_content" android:layout_width="match_parent" android:textColor="@color/ift_text_primary" android:textStyle="bold"></TextView>
 <Button android:text="@string/rate_app" android:id="@+id/Button01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"></Button>
 
 <TextView
@@ -85,7 +92,8 @@
     android:layout_height="wrap_content"
     android:layout_gravity="bottom|center"
     android:gravity="bottom"
-    android:text="v3.4" >
+    android:text="v3.4"
+    android:textColor="@color/ift_text_secondary" >
 
 </TextView>
 </LinearLayout>

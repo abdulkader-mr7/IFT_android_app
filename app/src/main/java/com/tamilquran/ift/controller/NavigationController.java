@@ -12,6 +12,7 @@ import com.tamilquran.ift.view.activity.SamarasamActivity;
 import com.tamilquran.ift.view.activity.SearchActivity;
 import com.tamilquran.ift.view.activity.SettingsActivity;
 import com.tamilquran.ift.view.activity.SuraDetailActivity;
+import com.tamilquran.ift.utils.VersePositionHelper;
 
 public class NavigationController {
 
@@ -76,11 +77,15 @@ public class NavigationController {
         return false;
     }
 
-    public void openSuraDetail(int sura, int ayah) {
+    public void openSuraDetail(int sura, int listPosition) {
         Intent intent = new Intent(activity, SuraDetailActivity.class);
         intent.putExtra(SuraDetailActivity.EXTRA_SURA_NO, sura);
-        intent.putExtra(SuraDetailActivity.EXTRA_AYAH_NO, ayah);
+        intent.putExtra(SuraDetailActivity.EXTRA_AYAH_NO, listPosition);
         activity.startActivity(intent);
+    }
+
+    public void openSuraDetailAtAyah(int sura, int ayah) {
+        openSuraDetail(sura, VersePositionHelper.ayahToListPosition(sura, ayah));
     }
 
     private void openUrl(String url) {

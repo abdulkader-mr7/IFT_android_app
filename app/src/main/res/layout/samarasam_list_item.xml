@@ -16,6 +16,7 @@
 	android:layout_width="wrap_content"
 	android:layout_height="wrap_content"
 	android:textSize="16dip"
+	android:textColor="@color/ift_text_primary"
 	android:layout_gravity="center_horizontal">
 </TextView>
 	<Button android:text="Download"

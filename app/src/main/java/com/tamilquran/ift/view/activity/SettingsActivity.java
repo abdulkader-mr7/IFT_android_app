@@ -38,7 +38,7 @@ public class SettingsActivity extends BaseDrawerActivity implements SeekBar.OnSe
         );
 
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle("Settings");
+            getSupportActionBar().setTitle(R.string.menu_settings);
         }
 
         arabicSwitch = findViewById(R.id.arabic_switch);

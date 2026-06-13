@@ -3,8 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/menu_refresh"
           android:icon="@mipmap/ic_cached_white_24dp"
-          android:title="Refresh"
-          app:showAsAction="always"
-          />
-    
- </menu>
+          android:title="@string/menu_refresh"
+          app:showAsAction="always" />
+</menu>

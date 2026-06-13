@@ -23,6 +23,8 @@ import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.model.repository.QuranRepository;
 import com.tamilquran.ift.view.adapter.VerseListAdapter;
 
+import com.tamilquran.ift.utils.ShareUtils;
+
 import java.util.List;
 
 public class SuraDetailActivity extends BaseDrawerActivity {
@@ -143,16 +145,35 @@ public class SuraDetailActivity extends BaseDrawerActivity {
 
     private void showVerseActionDialog(int position, VerseRow row) {
         new AlertDialog.Builder(this)
-                .setTitle("Action")
-                .setItems(new String[]{"Bookmark", "Favourite", "Share", "Copy"}, (dialog, which) -> {
+                .setTitle(R.string.menu_action_title)
+                .setItems(R.array.verse_actions, (dialog, which) -> {
                     switch (which) {
                         case 0:
                             suraController.saveLastRead(suraNo, position);
                             Toast.makeText(this, R.string.bookmark_saved, Toast.LENGTH_SHORT).show();
                             break;
                         case 1:
-                            suraController.addFavorite(suraNo, row.ayah);
-                            Toast.makeText(this, R.string.added_favourite, Toast.LENGTH_SHORT).show();
+                            if (row.bismillahRow || row.ayah <= 0) {
+                                Toast.makeText(this, "Cannot favorite this row.", Toast.LENGTH_SHORT).show();
+                                break;
+                            }
+                            suraController.addFavoriteAsync(suraNo, row.ayah, new com.tamilquran.ift.model.Callback<Void>() {
+                                @Override
+                                public void onResult(Void ignored) {
+                                    if (!isFinishing()) {
+                                        Toast.makeText(SuraDetailActivity.this,
+                                                R.string.added_favourite, Toast.LENGTH_SHORT).show();
+                                    }
+                                }
+
+                                @Override
+                                public void onError(Throwable error) {
+                                    if (!isFinishing()) {
+                                        Toast.makeText(SuraDetailActivity.this,
+                                                "Failed to save favorite", Toast.LENGTH_SHORT).show();
+                                    }
+                                }
+                            });
                             break;
                         case 2:
                             suraController.getCopyTextAsync(suraNo, row.ayah, this::shareText);
@@ -168,10 +189,7 @@ public class SuraDetailActivity extends BaseDrawerActivity {
     }
 
     private void shareText(String text) {
-        Intent shareIntent = new Intent(Intent.ACTION_SEND);
-        shareIntent.setType("text/plain");
-        shareIntent.putExtra(Intent.EXTRA_TEXT, text);
-        startActivity(Intent.createChooser(shareIntent, "Share with"));
+        ShareUtils.shareText(this, text);
     }
 
     private void copyText(String text) {

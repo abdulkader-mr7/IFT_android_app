@@ -8,7 +8,7 @@ import com.tamilquran.ift.constants.ApiConstants;
 import com.tamilquran.ift.model.api.BookApiService;
 import com.tamilquran.ift.model.api.BookManifestItem;
 import com.tamilquran.ift.model.api.BookManifestResponse;
-import com.tamilquran.ift.model.database.AppDatabase;
+import com.tamilquran.ift.model.database.QuranDatabase;
 import com.tamilquran.ift.model.entity.BookEntity;
 import com.tamilquran.ift.model.entity.BookItem;
 import com.tamilquran.ift.model.entity.SamarasamEntity;
@@ -43,13 +43,13 @@ public class BookCatalogRepository {
     }
 
     private final Context context;
-    private final AppDatabase database;
+    private final QuranDatabase database;
     private final BookApiService apiService;
     private final File rootDir;
 
     public BookCatalogRepository(Context context) {
         this.context = context.getApplicationContext();
-        this.database = AppDatabase.getInstance(context);
+        this.database = QuranDatabase.getInstance(context);
         this.rootDir = context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
         logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
@@ -66,12 +66,12 @@ public class BookCatalogRepository {
     public List<BookItem> getBooks(CatalogType type) {
         List<BookItem> items = new ArrayList<>();
         if (type == CatalogType.IFT_BOOKS) {
-            for (BookEntity entity : database.bookDao().getIftBooks()) {
+            for (BookEntity entity : database.getIftBooks()) {
                 items.add(mapBook(entity.sno, entity.bookFilename, entity.bookTitle,
                         entity.category, entity.author, entity.size));
             }
         } else {
-            for (SamarasamEntity entity : database.bookDao().getSamarasamBooks()) {
+            for (SamarasamEntity entity : database.getSamarasamBooks()) {
                 items.add(mapBook(entity.sno, entity.bookFilename, entity.bookTitle,
                         entity.category, entity.author, entity.size));
             }
@@ -94,8 +94,8 @@ public class BookCatalogRepository {
                 ? response.iftBooks : response.samarasam;
 
         int maxSno = type == CatalogType.IFT_BOOKS
-                ? database.bookDao().getMaxIftBookSno()
-                : database.bookDao().getMaxSamarasamSno();
+                ? database.getMaxIftBookSno()
+                : database.getMaxSamarasamSno();
 
         int inserted = 0;
         if (items != null) {
@@ -110,7 +110,7 @@ public class BookCatalogRepository {
                         entity.category = item.category;
                         entity.author = item.author;
                         entity.size = Integer.parseInt(item.size);
-                        database.bookDao().insertIftBook(entity);
+                        database.insertIftBook(entity);
                     } else {
                         SamarasamEntity entity = new SamarasamEntity();
                         entity.sno = sno;
@@ -119,7 +119,7 @@ public class BookCatalogRepository {
                         entity.category = item.category;
                         entity.author = item.author;
                         entity.size = Integer.parseInt(item.size);
-                        database.bookDao().insertSamarasam(entity);
+                        database.insertSamarasam(entity);
                     }
                     inserted++;
                 }

@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="ift_background">#FF121212</color>
+    <color name="ift_surface">#FF1E1E1E</color>
     <color name="ift_text_primary">#FFFFFFFF</color>
+    <color name="ift_text_secondary">#FFB3B3B3</color>
+    <color name="ift_accent_text">#D9A8D9</color>
+    <color name="ift_bismillah">#D9A8D9</color>
     <color name="ift_purple_light">#D9A8D9</color>
+    <color name="ift_highlight">#FF8C00</color>
+    <color name="ift_search_field_bg">#FF2D3B2D</color>
+    <color name="ift_book_title">#FFFF6B6B</color>
+    <color name="ift_book_author">#FF8AB4FF</color>
+    <color name="ift_book_size">#FF7DDF9A</color>
+    <color name="ift_icon_tint">#FFFFFFFF</color>
 </resources>

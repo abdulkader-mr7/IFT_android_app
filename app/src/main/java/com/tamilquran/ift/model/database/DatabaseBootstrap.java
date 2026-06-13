@@ -19,6 +19,9 @@ import java.util.zip.ZipInputStream;
 
 public final class DatabaseBootstrap {
 
+    /** Minimum size of a valid bundled database file (bytes). */
+    private static final long MIN_DB_BYTES = 500_000L;
+
     public interface BootstrapCallback {
         void onSuccess();
 
@@ -36,6 +39,34 @@ public final class DatabaseBootstrap {
         return availableMb >= DbConstants.MIN_DISK_MB;
     }
 
+    /**
+     * Returns true when the database file contains the full legacy Quran catalog.
+     */
+    public static boolean isDatabaseReady(File dbFile) {
+        if (dbFile == null || !dbFile.exists() || dbFile.length() < MIN_DB_BYTES) {
+            return false;
+        }
+        SQLiteDatabase db = null;
+        try {
+            db = SQLiteDatabase.openDatabase(
+                    dbFile.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY);
+            android.database.Cursor cursor = db.rawQuery(
+                    "SELECT COUNT(*) FROM alquran_head", null);
+            int count = 0;
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
+            cursor.close();
+            return count >= 114;
+        } catch (Exception ignored) {
+            return false;
+        } finally {
+            if (db != null) {
+                db.close();
+            }
+        }
+    }
+
     public static void bootstrap(Context context, BootstrapCallback callback) {
         if (!hasEnoughStorage(context)) {
             callback.onInsufficientStorage();
@@ -50,16 +81,20 @@ public final class DatabaseBootstrap {
                 Integer dbVersion = readDbVersion(dbFile);
                 if (dbVersion != null && dbVersion != DbConstants.BUILD_VERSION) {
                     favorites = readFavorites(dbFile);
-                    if (!dbFile.delete()) {
-                        callback.onError("Unable to upgrade database.");
-                        return;
-                    }
-                    AppDatabase.resetInstance();
+                    deleteDatabaseFiles(dbFile);
+                    QuranDatabase.resetInstance();
                 }
             }
 
-            if (!dbFile.exists()) {
+            if (!isDatabaseReady(dbFile)) {
+                deleteDatabaseFiles(dbFile);
+                QuranDatabase.resetInstance();
                 unzipDatabase(context, dbFile);
+            }
+
+            if (!isDatabaseReady(dbFile)) {
+                callback.onError("Failed to install Quran database.");
+                return;
             }
 
             if (!favorites.isEmpty()) {
@@ -72,7 +107,22 @@ public final class DatabaseBootstrap {
         }
     }
 
+    private static void deleteDatabaseFiles(File dbFile) {
+        if (dbFile.exists() && !dbFile.delete()) {
+            // Best effort; unzip will overwrite if delete fails on some devices.
+        }
+        File wal = new File(dbFile.getPath() + "-wal");
+        File shm = new File(dbFile.getPath() + "-shm");
+        File journal = new File(dbFile.getPath() + "-journal");
+        wal.delete();
+        shm.delete();
+        journal.delete();
+    }
+
     private static Integer readDbVersion(File dbFile) {
+        if (!isDatabaseReady(dbFile)) {
+            return null;
+        }
         SQLiteDatabase db = SQLiteDatabase.openDatabase(
                 dbFile.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY);
         try {
@@ -129,7 +179,7 @@ public final class DatabaseBootstrap {
                 throw new IOException("Invalid database archive.");
             }
             try (OutputStream outputStream = new FileOutputStream(dbFile)) {
-                byte[] buffer = new byte[4096];
+                byte[] buffer = new byte[8192];
                 int read;
                 while ((read = zipInputStream.read(buffer)) > 0) {
                     outputStream.write(buffer, 0, read);

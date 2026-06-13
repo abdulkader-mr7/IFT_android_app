@@ -31,7 +31,7 @@
             <item
                 android:id="@+id/nav_book_play"
                 android:icon="@mipmap/ic_open_in_browser_black_24dp"
-                android:title="Google Play Books" />
+                android:title="@string/menu_google_play_books" />
         </menu>
     </item>
     <item android:title="மற்றவை">
@@ -44,17 +44,17 @@
             <item
                 android:id="@+id/nav_settings"
                 android:icon="@mipmap/ic_settings_black_24dp"
-                android:title="Settings" />
+                android:title="@string/menu_settings" />
 
             <item
                 android:id="@+id/nav_contact"
                 android:icon="@mipmap/ic_email_black_24dp"
-                android:title="Contact Us" />
+                android:title="@string/menu_contact_us" />
 
             <item
                 android:id="@+id/nav_rate"
                 android:icon="@mipmap/ic_feedback_black_24dp"
-                android:title="Rate Our App" />
+                android:title="@string/menu_rate_app" />
         </menu>
     </item>
  </menu>

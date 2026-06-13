@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.core.content.ContextCompat;
 
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.model.entity.VerseRow;
@@ -74,15 +75,19 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
         int tamilSize = tamilFontSize;
         int arabicSize = arabicFontSize;
 
+        int textColor = ContextCompat.getColor(context, R.color.ift_text_primary);
+        int bismillahColor = ContextCompat.getColor(context, R.color.ift_bismillah);
+        int highlightColor = ContextCompat.getColor(context, R.color.ift_highlight);
+
         if (row.bismillahRow) {
-            holder.tamil.setTextColor(0xFF800080);
+            holder.tamil.setTextColor(bismillahColor);
             holder.tamil.setGravity(android.view.Gravity.CENTER);
-            holder.arabic.setTextColor(0xFF800080);
+            holder.arabic.setTextColor(bismillahColor);
             holder.arabic.setGravity(android.view.Gravity.CENTER);
         } else {
-            holder.tamil.setTextColor(0xFF000000);
+            holder.tamil.setTextColor(textColor);
             holder.tamil.setGravity(android.view.Gravity.START);
-            holder.arabic.setTextColor(0xFF000000);
+            holder.arabic.setTextColor(textColor);
             holder.arabic.setGravity(android.view.Gravity.END);
         }
 
@@ -93,7 +98,7 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
                 int index = 0;
                 while ((index = row.tamilText.indexOf(highlightQuery, index)) >= 0) {
                     builder.setSpan(
-                            new android.text.style.BackgroundColorSpan(0xFFFFFF00),
+                            new android.text.style.BackgroundColorSpan(highlightColor),
                             index,
                             index + highlightQuery.length(),
                             android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE

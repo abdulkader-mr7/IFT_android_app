@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/splash_greeting"
-        android:textColor="@color/ift_purple"
+        android:textColor="@color/ift_accent_text"
         android:textSize="24sp"
         app:layout_constraintBottom_toTopOf="@+id/splashProgress"
         app:layout_constraintEnd_toEndOf="parent"

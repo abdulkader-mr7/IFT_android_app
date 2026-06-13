@@ -6,7 +6,7 @@ import android.os.Looper;
 import android.util.Log;
 
 import com.tamilquran.ift.model.Callback;
-import com.tamilquran.ift.model.database.AppDatabase;
+import com.tamilquran.ift.model.database.QuranDatabase;
 import com.tamilquran.ift.model.entity.SuraHeader;
 import com.tamilquran.ift.model.entity.SuraHeaderEntity;
 import com.tamilquran.ift.model.entity.VerseEntity;
@@ -23,13 +23,13 @@ public class QuranRepository {
 
     private static final String TAG = "QuranRepository";
 
-    private final AppDatabase database;
+    private final QuranDatabase database;
     private final PreferencesRepository preferencesRepository;
     private final ExecutorService executor;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     public QuranRepository(Context context, ExecutorService executor) {
-        this.database = AppDatabase.getInstance(context);
+        this.database = QuranDatabase.getInstance(context);
         this.preferencesRepository = new PreferencesRepository(context);
         this.executor = executor;
     }
@@ -39,7 +39,7 @@ public class QuranRepository {
     }
 
     public List<SuraHeader> getSuraHeaders() {
-        List<SuraHeaderEntity> entities = database.suraDao().getAllSuraHeaders();
+        List<SuraHeaderEntity> entities = database.getAllSuraHeaders();
         List<SuraHeader> headers = new ArrayList<>();
         for (SuraHeaderEntity entity : entities) {
             headers.add(new SuraHeader(entity.suraNo, entity.name, entity.suraType, entity.verseCount));
@@ -48,7 +48,7 @@ public class QuranRepository {
     }
 
     public SuraHeader getSuraHeader(int suraNo) {
-        SuraHeaderEntity entity = database.suraDao().getSuraHeader(suraNo);
+        SuraHeaderEntity entity = database.getSuraHeader(suraNo);
         if (entity == null) {
             return null;
         }
@@ -57,13 +57,13 @@ public class QuranRepository {
 
     public List<VerseRow> getSuraVerses(int suraNo) {
         PreferencesRepository.DisplaySettings settings = preferencesRepository.getDisplaySettings();
-        List<VerseEntity> entities = database.verseDao().getVersesForSura(suraNo);
+        List<VerseEntity> entities = database.getVersesForSura(suraNo);
         return VerseFormatter.formatSuraVerses(entities, suraNo, settings);
     }
 
     public List<VerseRow> getFavorites() {
         PreferencesRepository.DisplaySettings settings = preferencesRepository.getDisplaySettings();
-        List<VerseEntity> entities = database.verseDao().getFavorites();
+        List<VerseEntity> entities = database.getFavorites();
         List<VerseRow> rows = new ArrayList<>();
         for (VerseEntity entity : entities) {
             String tamil = settings.showTamil
@@ -76,12 +76,12 @@ public class QuranRepository {
     }
 
     public int countSearchResults(String query) {
-        return database.verseDao().countSearch(query);
+        return database.countSearch(query);
     }
 
     public List<VerseRow> searchVerses(String query, int offset, int limit) {
         PreferencesRepository.DisplaySettings settings = preferencesRepository.getDisplaySettings();
-        List<VerseEntity> entities = database.verseDao().searchVerses(query, offset, limit);
+        List<VerseEntity> entities = database.searchVerses(query, offset, limit);
         List<VerseRow> rows = new ArrayList<>();
         for (VerseEntity entity : entities) {
             String tamil = entity.sura + ":" + entity.ayah + ". " + entity.tamilContent;
@@ -93,12 +93,12 @@ public class QuranRepository {
     }
 
     public void setFavorite(int sura, int ayah, boolean liked) {
-        database.verseDao().updateLiked(sura, ayah, liked ? 1 : 0);
+        database.updateLiked(sura, ayah, liked ? 1 : 0);
     }
 
     public String getCopyText(int sura, int ayah) {
         PreferencesRepository.DisplaySettings settings = preferencesRepository.getDisplaySettings();
-        VerseEntity entity = database.verseDao().getVerse(sura, ayah);
+        VerseEntity entity = database.getVerse(sura, ayah);
         return VerseFormatter.buildCopyText(entity, sura, ayah, settings);
     }
 
@@ -106,21 +106,15 @@ public class QuranRepository {
         executor.execute(runnable);
     }
 
-    /**
-     * Runs {@code task} on the IO executor and delivers the result to
-     * {@code callback} on the main thread. If the task fails the error is
-     * logged and the callback is not invoked.
-     */
     public <T> void runAsync(Callable<T> task, Callback<T> callback) {
         executor.execute(() -> {
-            final T result;
             try {
-                result = task.call();
+                T result = task.call();
+                mainHandler.post(() -> callback.onResult(result));
             } catch (Exception e) {
                 Log.e(TAG, "Background query failed", e);
-                return;
+                mainHandler.post(() -> callback.onError(e));
             }
-            mainHandler.post(() -> callback.onResult(result));
         });
     }
 }

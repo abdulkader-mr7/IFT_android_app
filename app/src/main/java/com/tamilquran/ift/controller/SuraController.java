@@ -47,24 +47,65 @@ public class SuraController {
     }
 
     public QuickGotoResult validateQuickGoto(String suraText, String ayahText) {
-        int sura = parseOrDefault(suraText, 0);
-        int ayah = parseOrDefault(ayahText, 1);
+        int sura = parseIntOrDefault(suraText, 0);
+        int ayah = parseIntOrDefault(ayahText, 1);
         if (sura <= 0 || sura > 114) {
             return QuickGotoResult.error("Sura No. must be from 1 to 114.");
         }
-        if (sura == 1 || sura == 9) {
-            ayah = Math.max(0, ayah - 1);
-        } else {
-            ayah = Math.max(0, ayah);
+        if (ayah <= 0) {
+            return QuickGotoResult.error("Ayah No. must be at least 1.");
+        }
+        SuraHeader header = repository.getSuraHeader(sura);
+        if (header != null && ayah > header.verseCount) {
+            return QuickGotoResult.error("Invalid Ayah No. for this sura.");
+        }
+        int listPosition = com.tamilquran.ift.utils.VersePositionHelper.ayahToListPosition(sura, ayah);
+        return QuickGotoResult.success(sura, listPosition);
+    }
+
+    public QuickGotoResult validateFavoriteAyah(String suraText, String ayahText) {
+        int sura = parseIntOrDefault(suraText, 0);
+        int ayah = parseIntOrDefault(ayahText, 1);
+        if (sura <= 0 || sura > 114) {
+            return QuickGotoResult.error("Sura No. must be from 1 to 114.");
+        }
+        if (ayah <= 0) {
+            return QuickGotoResult.error("Ayah No. must be at least 1.");
+        }
+        SuraHeader header = repository.getSuraHeader(sura);
+        if (header != null && ayah > header.verseCount) {
+            return QuickGotoResult.error("Invalid Ayah No. for this sura.");
         }
         return QuickGotoResult.success(sura, ayah);
     }
 
-    private int parseOrDefault(String value, int defaultValue) {
+    public void addFavoriteAsync(int sura, int ayah, Callback<Void> callback) {
+        repository.runAsync(() -> {
+            repository.setFavorite(sura, ayah, true);
+            return null;
+        }, callback);
+    }
+
+    public void removeFavoriteAsync(int sura, int ayah, Callback<Void> callback) {
+        repository.runAsync(() -> {
+            repository.setFavorite(sura, ayah, false);
+            return null;
+        }, callback);
+    }
+
+    private int parseIntOrDefault(String value, int defaultValue) {
         if (value == null || value.trim().isEmpty()) {
             return defaultValue;
         }
-        return Integer.parseInt(value.trim());
+        try {
+            return Integer.parseInt(value.trim());
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
+    private int parseOrDefault(String value, int defaultValue) {
+        return parseIntOrDefault(value, defaultValue);
     }
 
     public static final class QuickGotoResult {

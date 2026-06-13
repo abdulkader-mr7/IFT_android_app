@@ -3,17 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/menu_prev"
           android:icon="@mipmap/ic_arrow_back"
-          android:title="Prev"
-          app:showAsAction="always"
-          />
-    
+          android:title="@string/menu_prev"
+          app:showAsAction="always" />
     <item android:id="@+id/menu_next"
           android:icon="@mipmap/ic_arrow_forward"
-          android:title="Next"
-          app:showAsAction="always"
-          />
+          android:title="@string/menu_next"
+          app:showAsAction="always" />
     <item android:id="@+id/menu_settings"
         android:icon="@mipmap/ic_settings_white_24dp"
-        android:title="Settings"
+        android:title="@string/menu_settings"
         app:showAsAction="always" />
- </menu>
+</menu>

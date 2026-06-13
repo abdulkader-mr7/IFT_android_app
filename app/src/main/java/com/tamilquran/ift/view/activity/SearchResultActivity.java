@@ -22,6 +22,7 @@ import com.tamilquran.ift.controller.SearchController;
 import com.tamilquran.ift.controller.SuraController;
 import com.tamilquran.ift.model.entity.VerseRow;
 import com.tamilquran.ift.model.preference.PreferencesRepository;
+import com.tamilquran.ift.utils.ShareUtils;
 import com.tamilquran.ift.view.adapter.VerseListAdapter;
 
 public class SearchResultActivity extends BaseDrawerActivity {
@@ -166,11 +167,26 @@ public class SearchResultActivity extends BaseDrawerActivity {
 
     private void showVerseActions(VerseRow row) {
         new AlertDialog.Builder(this)
-                .setTitle("Action")
-                .setItems(new String[]{"Favourite", "Share", "Copy"}, (dialog, which) -> {
+                .setTitle(R.string.menu_action_title)
+                .setItems(R.array.search_result_actions, (dialog, which) -> {
                     if (which == 0) {
-                        suraController.addFavorite(row.sura, row.ayah);
-                        Toast.makeText(this, R.string.added_favourite, Toast.LENGTH_SHORT).show();
+                        suraController.addFavoriteAsync(row.sura, row.ayah, new com.tamilquran.ift.model.Callback<Void>() {
+                            @Override
+                            public void onResult(Void ignored) {
+                                if (!isFinishing()) {
+                                    Toast.makeText(SearchResultActivity.this,
+                                            R.string.added_favourite, Toast.LENGTH_SHORT).show();
+                                }
+                            }
+
+                            @Override
+                            public void onError(Throwable error) {
+                                if (!isFinishing()) {
+                                    Toast.makeText(SearchResultActivity.this,
+                                            "Failed to save favorite", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                        });
                     } else if (which == 1) {
                         suraController.getCopyTextAsync(row.sura, row.ayah, this::shareText);
                     } else {
@@ -181,10 +197,7 @@ public class SearchResultActivity extends BaseDrawerActivity {
     }
 
     private void shareText(String text) {
-        Intent intent = new Intent(Intent.ACTION_SEND);
-        intent.setType("text/plain");
-        intent.putExtra(Intent.EXTRA_TEXT, text);
-        startActivity(Intent.createChooser(intent, "Share with"));
+        ShareUtils.shareText(this, text);
     }
 
     private void copyText(String text) {
