@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.tamilquran.ift.R;
-import com.tamilquran.ift.view.fragment.SuraIndexFragment;
+import com.tamilquran.ift.view.fragment.HomeFragment;
 
 public class MainActivity extends BaseDrawerActivity {
 
@@ -15,15 +15,9 @@ public class MainActivity extends BaseDrawerActivity {
         super.onCreate(savedInstanceState);
         if (savedInstanceState == null) {
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-            transaction.replace(R.id.activity_frame, new SuraIndexFragment());
+            transaction.replace(R.id.activity_frame, new HomeFragment());
             transaction.commit();
         }
-        setToolbarTitle("ஸூரா அட்டவணை");
-    }
-
-    public void setToolbarTitle(String title) {
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle(title);
-        }
+        setToolbarTitle(getString(R.string.app_name));
     }
 }

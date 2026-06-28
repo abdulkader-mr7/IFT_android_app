@@ -12,6 +12,7 @@ import com.tamilquran.ift.view.activity.SamarasamActivity;
 import com.tamilquran.ift.view.activity.SearchActivity;
 import com.tamilquran.ift.view.activity.SettingsActivity;
 import com.tamilquran.ift.view.activity.SuraDetailActivity;
+import com.tamilquran.ift.view.activity.SuraIndexActivity;
 import com.tamilquran.ift.utils.VersePositionHelper;
 
 public class NavigationController {
@@ -23,24 +24,43 @@ public class NavigationController {
     }
 
     public boolean onNavigationItemSelected(int itemId) {
+        return openDestination(itemId, true);
+    }
+
+    public boolean openDestination(int itemId, boolean finishCurrent) {
+        if (itemId == R.id.nav_home) {
+            activity.startActivity(new Intent(activity, MainActivity.class));
+            if (finishCurrent) {
+                activity.finish();
+            }
+            return true;
+        }
         if (itemId == R.id.nav_suraindex) {
             activity.startActivity(new Intent(activity, MainActivity.class));
-            activity.finish();
+            if (finishCurrent) {
+                activity.finish();
+            }
             return true;
         }
         if (itemId == R.id.nav_search) {
             activity.startActivity(new Intent(activity, SearchActivity.class));
-            activity.finish();
+            if (finishCurrent) {
+                activity.finish();
+            }
             return true;
         }
         if (itemId == R.id.nav_favourite) {
             activity.startActivity(new Intent(activity, BookmarksActivity.class));
-            activity.finish();
+            if (finishCurrent) {
+                activity.finish();
+            }
             return true;
         }
         if (itemId == R.id.nav_settings) {
             activity.startActivity(new Intent(activity, SettingsActivity.class));
-            activity.finish();
+            if (finishCurrent) {
+                activity.finish();
+            }
             return true;
         }
         if (itemId == R.id.nav_site) {
@@ -62,12 +82,16 @@ public class NavigationController {
         }
         if (itemId == R.id.nav_book1) {
             activity.startActivity(new Intent(activity, BooksActivity.class));
-            activity.finish();
+            if (finishCurrent) {
+                activity.finish();
+            }
             return true;
         }
         if (itemId == R.id.nav_book2) {
             activity.startActivity(new Intent(activity, SamarasamActivity.class));
-            activity.finish();
+            if (finishCurrent) {
+                activity.finish();
+            }
             return true;
         }
         if (itemId == R.id.nav_book_play) {

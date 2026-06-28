@@ -67,6 +67,12 @@ public abstract class BaseDrawerActivity extends BaseActivity
         });
     }
 
+    public void setToolbarTitle(CharSequence title) {
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(title);
+        }
+    }
+
     protected void inflateContent(int layoutResId) {
         getLayoutInflater().inflate(layoutResId, contentFrame, true);
     }

@@ -42,7 +42,8 @@ public class QuranRepository {
         List<SuraHeaderEntity> entities = database.getAllSuraHeaders();
         List<SuraHeader> headers = new ArrayList<>();
         for (SuraHeaderEntity entity : entities) {
-            headers.add(new SuraHeader(entity.suraNo, entity.name, entity.suraType, entity.verseCount));
+            headers.add(new SuraHeader(
+                    entity.suraNo, entity.name, entity.nameArabic, entity.suraType, entity.verseCount));
         }
         return headers;
     }
@@ -52,7 +53,8 @@ public class QuranRepository {
         if (entity == null) {
             return null;
         }
-        return new SuraHeader(entity.suraNo, entity.name, entity.suraType, entity.verseCount);
+        return new SuraHeader(
+                entity.suraNo, entity.name, entity.nameArabic, entity.suraType, entity.verseCount);
     }
 
     public List<VerseRow> getSuraVerses(int suraNo) {

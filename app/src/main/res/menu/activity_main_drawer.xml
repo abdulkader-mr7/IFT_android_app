@@ -5,6 +5,10 @@
     <item android:title="குர்ஆன்">
         <menu>
             <item
+                android:id="@+id/nav_home"
+                android:icon="@mipmap/ic_launcher"
+                android:title="@string/home_title" />
+            <item
                 android:id="@+id/nav_suraindex"
                 android:icon="@mipmap/ic_toc_black"
                 android:title="அட்டவணை" />

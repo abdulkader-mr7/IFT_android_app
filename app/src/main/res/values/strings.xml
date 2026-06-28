@@ -36,6 +36,19 @@
     <string name="cd_nav_drawer">Open navigation menu</string>
     <string name="rate_app">இந்த பயன்பாட்டை மதிப்பிடுங்கள்</string>
 
+    <string name="home_title">முகப்பு</string>
+    <string name="home_last_read">கடைசியாக வாசித்தது</string>
+    <string name="home_quick_links">விரைவு இணைப்புகள்</string>
+    <string name="home_sura_list_title">ஸூரா அட்டவணை</string>
+    <string name="home_no_last_read">புத்தகக்குறி இல்லை</string>
+    <string name="home_card_quran">குர்ஆன் அட்டவணை</string>
+    <string name="home_card_search">தேடல்</string>
+    <string name="home_card_favourite">பிடித்தவை</string>
+    <string name="home_card_books">IFT புத்தகங்கள்</string>
+    <string name="home_card_samarasam">சமரசம் இதழ்</string>
+    <string name="home_card_settings">அமைப்புகள்</string>
+    <string name="home_card_website">இணையதளம்</string>
+
     <!-- Menus -->
     <string name="menu_quick_search">விரைவு தேடல்</string>
     <string name="menu_goto_bookmark">புக்மார்க்கிற்கு செல்</string>

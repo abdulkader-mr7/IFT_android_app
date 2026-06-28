@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/bottom_home"
+        android:icon="@mipmap/ic_toc_black"
+        android:title="@string/home_title" />
+    <item
+        android:id="@+id/bottom_search"
+        android:icon="@mipmap/ic_find_in_page"
+        android:title="@string/home_card_search" />
+    <item
+        android:id="@+id/bottom_favourite"
+        android:icon="@mipmap/ic_star_rate"
+        android:title="@string/home_card_favourite" />
+    <item
+        android:id="@+id/bottom_books"
+        android:icon="@mipmap/ic_book_black"
+        android:title="@string/home_card_books" />
+    <item
+        android:id="@+id/bottom_settings"
+        android:icon="@mipmap/ic_settings_black_24dp"
+        android:title="@string/home_card_settings" />
+</menu>

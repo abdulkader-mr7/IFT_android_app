@@ -13,4 +13,8 @@
     <color name="ift_book_author">#FF8AB4FF</color>
     <color name="ift_book_size">#FF7DDF9A</color>
     <color name="ift_icon_tint">#FFFFFFFF</color>
+    <color name="ift_chip_bg">#FF2A2A2A</color>
+    <color name="ift_chip_border">#FF424242</color>
+    <color name="ift_chip_number_bg">#FF3D2A4A</color>
+    <color name="ift_divider_line">#FF333333</color>
 </resources>

@@ -26,7 +26,7 @@ import com.tamilquran.ift.model.Callback;
 import com.tamilquran.ift.model.entity.SuraHeader;
 import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.model.repository.QuranRepository;
-import com.tamilquran.ift.view.activity.MainActivity;
+import com.tamilquran.ift.view.activity.BaseDrawerActivity;
 import com.tamilquran.ift.view.adapter.SuraListAdapter;
 
 import java.util.List;
@@ -138,8 +138,8 @@ public class SuraIndexFragment extends BaseFragment {
     @Override
     public void onResume() {
         super.onResume();
-        if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity()).setToolbarTitle("ஸூரா அட்டவணை");
+        if (getActivity() instanceof BaseDrawerActivity) {
+            ((BaseDrawerActivity) getActivity()).setToolbarTitle("ஸூரா அட்டவணை");
         }
     }
 }
