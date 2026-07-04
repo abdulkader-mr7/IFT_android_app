@@ -9,6 +9,6 @@
     <item
         android:id="@+id/quicksarch"
         android:icon="@mipmap/ic_find_in_page"
-        android:title="@string/menu_quick_search"
+        android:title="@string/home_card_search"
         app:showAsAction="always" />
 </menu>

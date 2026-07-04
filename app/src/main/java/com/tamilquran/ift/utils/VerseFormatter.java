@@ -38,7 +38,7 @@ public final class VerseFormatter {
                 arabic = ArabicTextHelper.cleanLegacyGlyphs(entity.arabicContent)
                         + "  ﴿" + entity.sura + ":" + entity.ayah + "﴾";
             }
-            rows.add(new VerseRow(entity.sura, entity.ayah, tamil, arabic, false));
+            rows.add(new VerseRow(entity.sura, entity.ayah, tamil, arabic, false, entity.liked == 1));
         }
         return rows;
     }

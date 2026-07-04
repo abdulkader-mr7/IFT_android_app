@@ -11,7 +11,7 @@
         <item name="android:textColorPrimary">@color/ift_text_primary</item>
         <item name="android:textColorSecondary">@color/ift_text_secondary</item>
         <item name="android:statusBarColor">@color/ift_purple_dark</item>
-        <item name="android:navigationBarColor">@color/ift_background</item>
+        <item name="android:navigationBarColor">@color/ift_purple_dark</item>
     </style>
 
     <style name="Theme.IFT.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />

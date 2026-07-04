@@ -7,21 +7,18 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.view.MenuProvider;
 import androidx.lifecycle.Lifecycle;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.tamilquran.ift.AppContainer;
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.controller.NavigationController;
@@ -42,7 +39,7 @@ import java.util.Map;
 
 public class HomeFragment extends BaseFragment {
 
-    private static final int[] QUICK_LINK_SURAS = {1, 2, 18, 36, 67, 112};
+    private static final int[] QUICK_LINK_SURAS = {67, 32, 18, 36};
 
     private SuraController suraController;
     private NavigationController navigationController;
@@ -92,32 +89,6 @@ public class HomeFragment extends BaseFragment {
                 suraNo -> navigationController.openSuraDetail(suraNo, 0));
         quickLinksRecycler.setAdapter(quickLinkAdapter);
 
-        BottomNavigationView bottomNav = view.findViewById(R.id.bottomNav);
-        bottomNav.setSelectedItemId(R.id.bottom_home);
-        bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.bottom_home) {
-                return true;
-            }
-            if (id == R.id.bottom_search) {
-                navigationController.openDestination(R.id.nav_search, false);
-                return true;
-            }
-            if (id == R.id.bottom_favourite) {
-                navigationController.openDestination(R.id.nav_favourite, false);
-                return true;
-            }
-            if (id == R.id.bottom_books) {
-                navigationController.openDestination(R.id.nav_book1, false);
-                return true;
-            }
-            if (id == R.id.bottom_settings) {
-                navigationController.openDestination(R.id.nav_settings, false);
-                return true;
-            }
-            return false;
-        });
-
         loadSuraHeaders();
         updateLastReadChip();
 
@@ -130,12 +101,12 @@ public class HomeFragment extends BaseFragment {
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 int id = menuItem.getItemId();
-                if (id == R.id.quicksarch) {
-                    showQuickGotoDialog();
+                if (id == R.id.gotobookmark) {
+                    navigationController.openDestination(R.id.gotobookmark, false);
                     return true;
                 }
-                if (id == R.id.gotobookmark) {
-                    openLastBookmark();
+                if (id == R.id.quicksarch) {
+                    navigationController.openDestination(R.id.nav_search, false);
                     return true;
                 }
                 return false;
@@ -235,38 +206,5 @@ public class HomeFragment extends BaseFragment {
             chip.setAlpha(0.7f);
         }
         container.addView(chip);
-    }
-
-    private void showQuickGotoDialog() {
-        View dialogView = LayoutInflater.from(requireContext())
-                .inflate(R.layout.alert_dialog_text_entry, null, false);
-        EditText suraInput = dialogView.findViewById(R.id.surano);
-        EditText ayahInput = dialogView.findViewById(R.id.ayahno);
-
-        new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.menu_enter_sura_ayah)
-                .setView(dialogView)
-                .setPositiveButton(R.string.ok, (dialog, which) -> {
-                    SuraController.QuickGotoResult result = suraController.validateQuickGoto(
-                            suraInput.getText().toString(),
-                            ayahInput.getText().toString()
-                    );
-                    if (!result.valid) {
-                        Toast.makeText(requireContext(), result.error, Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    navigationController.openSuraDetail(result.sura, result.ayah);
-                })
-                .setNegativeButton(R.string.cancel, null)
-                .show();
-    }
-
-    private void openLastBookmark() {
-        int[] lastRead = suraController.getLastRead();
-        if (lastRead[0] == 0) {
-            Toast.makeText(requireContext(), R.string.no_bookmark, Toast.LENGTH_LONG).show();
-            return;
-        }
-        navigationController.openSuraDetail(lastRead[0], lastRead[1]);
     }
 }

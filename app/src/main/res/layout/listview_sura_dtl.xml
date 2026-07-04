@@ -1,24 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:paddingHorizontal="16dp"
     android:paddingVertical="12dp">
+
     <TextView
         android:id="@+id/txtArabic"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="right"
-        android:gravity="right"
-        android:textColor="@color/ift_text_primary"
-        />
+        android:layout_gravity="end"
+        android:gravity="end"
+        android:textColor="@color/ift_text_primary" />
 
     <TextView
         android:id="@+id/txtTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="left"
-        android:gravity="left"
-        android:textColor="@color/ift_text_primary"
-        />
+        android:layout_gravity="start"
+        android:gravity="start"
+        android:textColor="@color/ift_text_primary" />
+
+    <LinearLayout
+        android:id="@+id/verseActions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="4dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/actionButtons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnBookmark"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_bookmark"
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@mipmap/ic_bookmark"
+                app:tint="@color/bookmark_icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnRemove"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_delete"
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@mipmap/ic_delete_forever_black_36dp"
+                app:tint="@color/ift_text_secondary"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/btnGoto"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_go_to"
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@mipmap/ic_arrow_forward"
+                app:tint="@color/ift_text_secondary" />
+
+            <ImageButton
+                android:id="@+id/btnShare"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_share"
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_menu_share"
+                app:tint="@color/ift_text_secondary" />
+
+            <ImageButton
+                android:id="@+id/btnCopy"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_copy"
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_copy"
+                app:tint="@color/ift_text_secondary" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="4dp"
+            android:background="@color/ift_divider_line" />
+    </LinearLayout>
 </LinearLayout>

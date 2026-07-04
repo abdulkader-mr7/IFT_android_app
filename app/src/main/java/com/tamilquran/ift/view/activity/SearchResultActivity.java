@@ -18,6 +18,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.tamilquran.ift.AppContainer;
 import com.tamilquran.ift.R;
+import com.tamilquran.ift.controller.BookmarkController;
+import com.tamilquran.ift.controller.NavigationController;
 import com.tamilquran.ift.controller.SearchController;
 import com.tamilquran.ift.controller.SuraController;
 import com.tamilquran.ift.model.entity.VerseRow;
@@ -32,6 +34,8 @@ public class SearchResultActivity extends BaseDrawerActivity {
 
     private SearchController searchController;
     private SuraController suraController;
+    private BookmarkController bookmarkController;
+    private NavigationController navigationController;
     private VerseListAdapter adapter;
     private RecyclerView resultList;
     private String query;
@@ -51,6 +55,8 @@ public class SearchResultActivity extends BaseDrawerActivity {
         AppContainer container = AppContainer.getInstance(this);
         searchController = new SearchController(container.getQuranRepository());
         suraController = new SuraController(container.getQuranRepository());
+        bookmarkController = new BookmarkController(container.getQuranRepository());
+        navigationController = new NavigationController(this);
         displaySettings = container.getQuranRepository().getPreferencesRepository().getDisplaySettings();
 
         query = getIntent().getStringExtra(EXTRA_QUERY);
@@ -69,6 +75,8 @@ public class SearchResultActivity extends BaseDrawerActivity {
         adapter = new VerseListAdapter();
         adapter.setHighlightQuery(query);
         adapter.setFontSizes(displaySettings.tamilFontSize, displaySettings.arabicFontSize);
+        adapter.setVerseActions(true, false, true, true, true);
+        adapter.setOnVerseActionListener(this::performVerseAction);
         adapter.setOnVerseInteractionListener(new VerseListAdapter.OnVerseInteractionListener() {
             @Override
             public void onVerseClick(int position, VerseRow row) {
@@ -168,32 +176,79 @@ public class SearchResultActivity extends BaseDrawerActivity {
     private void showVerseActions(VerseRow row) {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.menu_action_title)
-                .setItems(R.array.search_result_actions, (dialog, which) -> {
-                    if (which == 0) {
-                        suraController.addFavoriteAsync(row.sura, row.ayah, new com.tamilquran.ift.model.Callback<Void>() {
-                            @Override
-                            public void onResult(Void ignored) {
-                                if (!isFinishing()) {
-                                    Toast.makeText(SearchResultActivity.this,
-                                            R.string.added_favourite, Toast.LENGTH_SHORT).show();
-                                }
-                            }
-
-                            @Override
-                            public void onError(Throwable error) {
-                                if (!isFinishing()) {
-                                    Toast.makeText(SearchResultActivity.this,
-                                            "Failed to save favorite", Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                        });
-                    } else if (which == 1) {
-                        suraController.getCopyTextAsync(row.sura, row.ayah, this::shareText);
-                    } else {
-                        suraController.getCopyTextAsync(row.sura, row.ayah, this::copyText);
-                    }
-                })
+                .setItems(R.array.search_result_actions, (dialog, which) ->
+                        performVerseAction(which, 0, row))
                 .show();
+    }
+
+    private void performVerseAction(int action, int position, VerseRow row) {
+        switch (action) {
+            case VerseListAdapter.ACTION_BOOKMARK:
+                toggleBookmark(position, row);
+                break;
+            case VerseListAdapter.ACTION_GOTO:
+                navigationController.openSuraDetailAtAyah(row.sura, row.ayah);
+                break;
+            case VerseListAdapter.ACTION_SHARE:
+                suraController.getCopyTextAsync(row.sura, row.ayah, this::shareText);
+                break;
+            case VerseListAdapter.ACTION_COPY:
+                suraController.getCopyTextAsync(row.sura, row.ayah, this::copyText);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void toggleBookmark(int position, VerseRow row) {
+        if (row.ayah <= 0) {
+            Toast.makeText(this, R.string.no_bookmark, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (row.bookmarked) {
+            bookmarkController.removeBookmarkAsync(row.sura, row.ayah, new com.tamilquran.ift.model.Callback<>() {
+                @Override
+                public void onResult(Void ignored) {
+                    if (!isFinishing()) {
+                        row.bookmarked = false;
+                        adapter.notifyItemChanged(position);
+                        Toast.makeText(SearchResultActivity.this,
+                                R.string.bookmark_removed, Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onError(Throwable error) {
+                    if (!isFinishing()) {
+                        Toast.makeText(SearchResultActivity.this,
+                                "Failed to remove bookmark", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+            return;
+        }
+        bookmarkController.addBookmarkAsync(row.sura, row.ayah, new com.tamilquran.ift.model.Callback<>() {
+            @Override
+            public void onResult(Boolean added) {
+                if (!isFinishing()) {
+                    if (added) {
+                        row.bookmarked = true;
+                        adapter.notifyItemChanged(position);
+                    }
+                    Toast.makeText(SearchResultActivity.this,
+                            added ? R.string.bookmark_saved : R.string.bookmark_already_saved,
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onError(Throwable error) {
+                if (!isFinishing()) {
+                    Toast.makeText(SearchResultActivity.this,
+                            "Failed to save bookmark", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 
     private void shareText(String text) {

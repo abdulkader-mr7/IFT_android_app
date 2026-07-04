@@ -3,27 +3,21 @@ package com.tamilquran.ift.view.activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.FrameLayout;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.view.GravityCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 
-import com.google.android.material.navigation.NavigationView;
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.controller.NavigationController;
 import com.tamilquran.ift.view.dialog.DialogUtils;
 
-public abstract class BaseDrawerActivity extends BaseActivity
-        implements NavigationView.OnNavigationItemSelectedListener {
+public abstract class BaseDrawerActivity extends BaseActivity {
 
-    protected DrawerLayout drawerLayout;
     protected FrameLayout contentFrame;
+    protected View bottomNav;
     private NavigationController navigationController;
     private boolean allowExitDialog = true;
 
@@ -36,25 +30,14 @@ public abstract class BaseDrawerActivity extends BaseActivity
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        drawerLayout = findViewById(R.id.drawer_layout);
         contentFrame = findViewById(R.id.activity_frame);
-
-        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
-                this, drawerLayout, toolbar,
-                R.string.navigation_drawer_open,
-                R.string.navigation_drawer_close
-        );
-        drawerLayout.addDrawerListener(toggle);
-        toggle.syncState();
-
-        NavigationView navigationView = findViewById(R.id.nav_view);
-        navigationView.setNavigationItemSelectedListener(this);
+        bottomNav = findViewById(R.id.bottomNav);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                    drawerLayout.closeDrawer(GravityCompat.START);
+                if (!isTaskRoot()) {
+                    finish();
                     return;
                 }
                 if (allowExitDialog && shouldConfirmExit()) {
@@ -65,6 +48,28 @@ public abstract class BaseDrawerActivity extends BaseActivity
                 finish();
             }
         });
+    }
+
+    protected void setupBottomNavigation(int selectedItemId) {
+        bottomNav.setVisibility(View.VISIBLE);
+        View homeButton = findViewById(R.id.bottom_home);
+        View settingsButton = findViewById(R.id.bottom_settings);
+        updateBottomNavSelection(homeButton, settingsButton, selectedItemId);
+        homeButton.setOnClickListener(v -> {
+            if (selectedItemId != R.id.bottom_home) {
+                navigationController.openDestination(R.id.bottom_home, true);
+            }
+        });
+        settingsButton.setOnClickListener(v -> {
+            if (selectedItemId != R.id.bottom_settings) {
+                navigationController.openDestination(R.id.bottom_settings, true);
+            }
+        });
+    }
+
+    private void updateBottomNavSelection(View homeButton, View settingsButton, int selectedItemId) {
+        homeButton.setSelected(selectedItemId == R.id.bottom_home);
+        settingsButton.setSelected(selectedItemId == R.id.bottom_settings);
     }
 
     public void setToolbarTitle(CharSequence title) {
@@ -79,13 +84,6 @@ public abstract class BaseDrawerActivity extends BaseActivity
 
     protected void setAllowExitDialog(boolean allowExitDialog) {
         this.allowExitDialog = allowExitDialog;
-    }
-
-    @Override
-    public boolean onNavigationItemSelected(MenuItem item) {
-        boolean handled = navigationController.onNavigationItemSelected(item.getItemId());
-        drawerLayout.closeDrawer(GravityCompat.START);
-        return handled;
     }
 
     protected boolean shouldConfirmExit() {

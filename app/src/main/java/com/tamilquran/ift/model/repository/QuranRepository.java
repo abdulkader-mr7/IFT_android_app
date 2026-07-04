@@ -64,6 +64,10 @@ public class QuranRepository {
     }
 
     public List<VerseRow> getFavorites() {
+        return getBookmarks();
+    }
+
+    public List<VerseRow> getBookmarks() {
         PreferencesRepository.DisplaySettings settings = preferencesRepository.getDisplaySettings();
         List<VerseEntity> entities = database.getFavorites();
         List<VerseRow> rows = new ArrayList<>();
@@ -72,9 +76,26 @@ public class QuranRepository {
                     ? entity.sura + ":" + entity.ayah + ". " + entity.tamilContent : "";
             String arabic = settings.showArabic
                     ? entity.arabicContent + "  ﴿" + entity.sura + ":" + entity.ayah + "﴾" : "";
-            rows.add(new VerseRow(entity.sura, entity.ayah, tamil, arabic, false));
+            rows.add(new VerseRow(entity.sura, entity.ayah, tamil, arabic, false, true));
         }
         return rows;
+    }
+
+    public boolean isBookmarked(int sura, int ayah) {
+        VerseEntity entity = database.getVerse(sura, ayah);
+        return entity != null && entity.liked == 1;
+    }
+
+    public boolean addBookmark(int sura, int ayah) {
+        if (isBookmarked(sura, ayah)) {
+            return false;
+        }
+        setFavorite(sura, ayah, true);
+        return true;
+    }
+
+    public void removeBookmark(int sura, int ayah) {
+        setFavorite(sura, ayah, false);
     }
 
     public int countSearchResults(String query) {
@@ -89,7 +110,7 @@ public class QuranRepository {
             String tamil = entity.sura + ":" + entity.ayah + ". " + entity.tamilContent;
             String arabic = settings.showArabic
                     ? entity.arabicContent + "  ﴿" + entity.sura + ":" + entity.ayah + "﴾" : "";
-            rows.add(new VerseRow(entity.sura, entity.ayah, tamil, arabic, false));
+            rows.add(new VerseRow(entity.sura, entity.ayah, tamil, arabic, false, entity.liked == 1));
         }
         return rows;
     }

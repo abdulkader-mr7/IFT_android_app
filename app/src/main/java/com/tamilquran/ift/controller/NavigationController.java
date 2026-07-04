@@ -28,8 +28,15 @@ public class NavigationController {
     }
 
     public boolean openDestination(int itemId, boolean finishCurrent) {
-        if (itemId == R.id.nav_home) {
+        if (itemId == R.id.bottom_home || itemId == R.id.nav_home) {
             activity.startActivity(new Intent(activity, MainActivity.class));
+            if (finishCurrent) {
+                activity.finish();
+            }
+            return true;
+        }
+        if (itemId == R.id.bottom_settings) {
+            activity.startActivity(new Intent(activity, SettingsActivity.class));
             if (finishCurrent) {
                 activity.finish();
             }
@@ -49,7 +56,7 @@ public class NavigationController {
             }
             return true;
         }
-        if (itemId == R.id.nav_favourite) {
+        if (itemId == R.id.nav_favourite || itemId == R.id.gotobookmark) {
             activity.startActivity(new Intent(activity, BookmarksActivity.class));
             if (finishCurrent) {
                 activity.finish();

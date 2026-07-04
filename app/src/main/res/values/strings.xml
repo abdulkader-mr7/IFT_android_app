@@ -14,6 +14,8 @@
     <string name="search_empty">தேடவேண்டிய சொல் ?</string>
     <string name="search_not_found">தேடிய சொல் கிடைக்கவில்லை.</string>
     <string name="bookmark_saved">புத்தகக்குறி சேமிக்கப்பட்டது</string>
+    <string name="bookmark_already_saved">இந்த ஆயத் ஏற்கனவே புத்தகக்குறியில் உள்ளது</string>
+    <string name="bookmark_removed">புத்தகக்குறி நீக்கப்பட்டது</string>
     <string name="added_favourite">பிடித்தவையில் சேர்க்கப்பட்டது</string>
     <string name="deleted">நீக்கப்பட்டது</string>
     <string name="copied">நகலெடுக்கப்பட்டது</string>
@@ -29,7 +31,8 @@
     <string name="no_new_books">No new books are available.</string>
     <string name="new_issues_available">New Issues are available to download.</string>
     <string name="no_new_issues">No new Issues are available.</string>
-    <string name="empty_favorites">பிடித்தவை இல்லை.</string>
+    <string name="empty_favorites">புத்தகக்குறி இல்லை.</string>
+    <string name="empty_bookmarks">@string/empty_favorites</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="cd_download_book">Download book</string>
     <string name="cd_delete_book">Delete downloaded book</string>
@@ -51,7 +54,7 @@
 
     <!-- Menus -->
     <string name="menu_quick_search">விரைவு தேடல்</string>
-    <string name="menu_goto_bookmark">புக்மார்க்கிற்கு செல்</string>
+    <string name="menu_goto_bookmark">புத்தகக்குறிகள்</string>
     <string name="menu_add">சேர்</string>
     <string name="menu_delete">நீக்கு</string>
     <string name="menu_go_to">அங்கு செல்</string>
@@ -74,20 +77,20 @@
 
     <string-array name="verse_actions">
         <item>புத்தகக்குறி</item>
-        <item>பிடித்தவை</item>
+        <item>அங்கு செல்</item>
         <item>பகிர்</item>
         <item>நகலெடு</item>
     </string-array>
 
     <string-array name="favorite_actions">
         <item>நீக்கு</item>
-        <item>அங்கு செல்</item>
         <item>பகிர்</item>
         <item>நகலெடு</item>
     </string-array>
 
     <string-array name="search_result_actions">
-        <item>பிடித்தவை</item>
+        <item>புத்தகக்குறி</item>
+        <item>அங்கு செல்</item>
         <item>பகிர்</item>
         <item>நகலெடு</item>
     </string-array>

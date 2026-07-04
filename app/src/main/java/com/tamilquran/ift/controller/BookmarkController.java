@@ -16,27 +16,22 @@ public class BookmarkController {
         this.suraController = new SuraController(repository);
     }
 
-    public void loadFavoritesAsync(Callback<List<VerseRow>> callback) {
-        repository.runAsync(repository::getFavorites, callback);
+    public void loadBookmarksAsync(Callback<List<VerseRow>> callback) {
+        repository.runAsync(repository::getBookmarks, callback);
     }
 
-    public void removeFavorite(int sura, int ayah) {
-        repository.runOnBackground(() -> repository.setFavorite(sura, ayah, false));
+    public void addBookmarkAsync(int sura, int ayah, Callback<Boolean> callback) {
+        repository.runAsync(() -> repository.addBookmark(sura, ayah), callback);
     }
 
-    public void addFavorite(int sura, int ayah) {
-        repository.runOnBackground(() -> repository.setFavorite(sura, ayah, true));
+    public void removeBookmarkAsync(int sura, int ayah, Callback<Void> callback) {
+        repository.runAsync(() -> {
+            repository.removeBookmark(sura, ayah);
+            return null;
+        }, callback);
     }
 
-    public void addFavoriteAsync(int sura, int ayah, Callback<Void> callback) {
-        suraController.addFavoriteAsync(sura, ayah, callback);
-    }
-
-    public void removeFavoriteAsync(int sura, int ayah, Callback<Void> callback) {
-        suraController.removeFavoriteAsync(sura, ayah, callback);
-    }
-
-    public SuraController.QuickGotoResult validateManualFavorite(String suraText, String ayahText) {
+    public SuraController.QuickGotoResult validateManualBookmark(String suraText, String ayahText) {
         return suraController.validateFavoriteAyah(suraText, ayahText);
     }
 

@@ -31,6 +31,7 @@ public class SettingsActivity extends BaseDrawerActivity implements SeekBar.OnSe
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setAllowExitDialog(false);
+        setupBottomNavigation(R.id.bottom_settings);
         inflateContent(R.layout.listabout);
 
         settingsController = new SettingsController(

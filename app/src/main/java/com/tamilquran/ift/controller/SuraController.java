@@ -4,6 +4,7 @@ import com.tamilquran.ift.model.Callback;
 import com.tamilquran.ift.model.entity.SuraHeader;
 import com.tamilquran.ift.model.entity.VerseRow;
 import com.tamilquran.ift.model.repository.QuranRepository;
+import com.tamilquran.ift.utils.VersePositionHelper;
 
 import java.util.List;
 
@@ -37,6 +38,13 @@ public class SuraController {
 
     public void saveLastRead(int sura, int listPosition) {
         repository.getPreferencesRepository().saveLastRead(sura, listPosition);
+    }
+
+    public void saveLastReadAyah(int sura, int ayah) {
+        if (ayah <= 0) {
+            return;
+        }
+        saveLastRead(sura, VersePositionHelper.ayahToListPosition(sura, ayah));
     }
 
     public int[] getLastRead() {
