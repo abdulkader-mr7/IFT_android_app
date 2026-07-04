@@ -64,7 +64,7 @@ public class SuraDetailActivity extends BaseDrawerActivity {
         verseList.setLayoutManager(new LinearLayoutManager(this));
         adapter = new VerseListAdapter();
         adapter.setFontSizes(displaySettings.tamilFontSize, displaySettings.arabicFontSize);
-        adapter.setVerseActions(true, false, true, true, true);
+        adapter.setVerseActions(true, false, false, true, true);
         adapter.setOnVerseActionListener(this::performVerseAction);
         adapter.setOnVerseInteractionListener(new VerseListAdapter.OnVerseInteractionListener() {
             @Override
@@ -163,7 +163,14 @@ public class SuraDetailActivity extends BaseDrawerActivity {
     private void showVerseActionDialog(int position, VerseRow row) {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.menu_action_title)
-                .setItems(R.array.verse_actions, (dialog, which) -> performVerseAction(which, position, row))
+                .setItems(R.array.verse_actions, (dialog, which) -> {
+                    int action = switch (which) {
+                        case 0 -> VerseListAdapter.ACTION_BOOKMARK;
+                        case 1 -> VerseListAdapter.ACTION_SHARE;
+                        default -> VerseListAdapter.ACTION_COPY;
+                    };
+                    performVerseAction(action, position, row);
+                })
                 .show();
     }
 
@@ -171,9 +178,6 @@ public class SuraDetailActivity extends BaseDrawerActivity {
         switch (action) {
             case VerseListAdapter.ACTION_BOOKMARK:
                 toggleBookmark(position, row);
-                break;
-            case VerseListAdapter.ACTION_GOTO:
-                verseList.smoothScrollToPosition(position);
                 break;
             case VerseListAdapter.ACTION_SHARE:
                 suraController.getCopyTextAsync(suraNo, row.ayah, this::shareText);

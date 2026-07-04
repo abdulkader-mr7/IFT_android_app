@@ -10,8 +10,8 @@
         <item name="android:colorBackground">@color/ift_background</item>
         <item name="android:textColorPrimary">@color/ift_text_primary</item>
         <item name="android:textColorSecondary">@color/ift_text_secondary</item>
-        <item name="android:statusBarColor">@color/ift_purple_dark</item>
-        <item name="android:navigationBarColor">@color/ift_purple_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 

@@ -6,9 +6,13 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.controller.NavigationController;
@@ -24,6 +28,7 @@ public abstract class BaseDrawerActivity extends BaseActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         navigationController = new NavigationController(this);
 
@@ -32,6 +37,7 @@ public abstract class BaseDrawerActivity extends BaseActivity {
 
         contentFrame = findViewById(R.id.activity_frame);
         bottomNav = findViewById(R.id.bottomNav);
+        applyBottomNavInsets();
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -48,6 +54,15 @@ public abstract class BaseDrawerActivity extends BaseActivity {
                 finish();
             }
         });
+    }
+
+    private void applyBottomNavInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (view, windowInsets) -> {
+            Insets navBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars());
+            view.setPadding(0, 0, 0, navBarInsets.bottom);
+            return windowInsets;
+        });
+        ViewCompat.requestApplyInsets(bottomNav);
     }
 
     protected void setupBottomNavigation(int selectedItemId) {
