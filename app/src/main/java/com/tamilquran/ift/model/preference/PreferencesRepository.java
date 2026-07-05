@@ -28,9 +28,27 @@ public class PreferencesRepository {
     }
 
     private final SharedPreferences preferences;
+    private final BookmarkNameStore bookmarkNameStore;
+    private final ReadingHistoryStore readingHistoryStore;
+    private final ThemePreferences themePreferences;
 
     public PreferencesRepository(Context context) {
         preferences = createPreferences(context);
+        bookmarkNameStore = new BookmarkNameStore(preferences);
+        readingHistoryStore = new ReadingHistoryStore(preferences);
+        themePreferences = new ThemePreferences(preferences);
+    }
+
+    public BookmarkNameStore getBookmarkNameStore() {
+        return bookmarkNameStore;
+    }
+
+    public ReadingHistoryStore getReadingHistoryStore() {
+        return readingHistoryStore;
+    }
+
+    public ThemePreferences getThemePreferences() {
+        return themePreferences;
     }
 
     private SharedPreferences createPreferences(Context context) {

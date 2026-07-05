@@ -35,6 +35,13 @@ public class NavigationController {
             }
             return true;
         }
+        if (itemId == R.id.bottom_bookmarks || itemId == R.id.nav_favourite) {
+            activity.startActivity(new Intent(activity, BookmarksActivity.class));
+            if (finishCurrent) {
+                activity.finish();
+            }
+            return true;
+        }
         if (itemId == R.id.bottom_settings) {
             activity.startActivity(new Intent(activity, SettingsActivity.class));
             if (finishCurrent) {
@@ -51,13 +58,6 @@ public class NavigationController {
         }
         if (itemId == R.id.nav_search) {
             activity.startActivity(new Intent(activity, SearchActivity.class));
-            if (finishCurrent) {
-                activity.finish();
-            }
-            return true;
-        }
-        if (itemId == R.id.nav_favourite || itemId == R.id.gotobookmark) {
-            activity.startActivity(new Intent(activity, BookmarksActivity.class));
             if (finishCurrent) {
                 activity.finish();
             }
@@ -109,14 +109,23 @@ public class NavigationController {
     }
 
     public void openSuraDetail(int sura, int listPosition) {
-        Intent intent = new Intent(activity, SuraDetailActivity.class);
-        intent.putExtra(SuraDetailActivity.EXTRA_SURA_NO, sura);
-        intent.putExtra(SuraDetailActivity.EXTRA_AYAH_NO, listPosition);
-        activity.startActivity(intent);
+        openSuraDetailInternal(sura, listPosition, false);
+    }
+
+    public void openSuraDetailAtPosition(int sura, int listPosition) {
+        openSuraDetailInternal(sura, listPosition, true);
     }
 
     public void openSuraDetailAtAyah(int sura, int ayah) {
-        openSuraDetail(sura, VersePositionHelper.ayahToListPosition(sura, ayah));
+        openSuraDetailAtPosition(sura, VersePositionHelper.ayahToListPosition(sura, ayah));
+    }
+
+    private void openSuraDetailInternal(int sura, int listPosition, boolean explicitJump) {
+        Intent intent = new Intent(activity, SuraDetailActivity.class);
+        intent.putExtra(SuraDetailActivity.EXTRA_SURA_NO, sura);
+        intent.putExtra(SuraDetailActivity.EXTRA_AYAH_NO, listPosition);
+        intent.putExtra(SuraDetailActivity.EXTRA_EXPLICIT_JUMP, explicitJump);
+        activity.startActivity(intent);
     }
 
     private void openUrl(String url) {

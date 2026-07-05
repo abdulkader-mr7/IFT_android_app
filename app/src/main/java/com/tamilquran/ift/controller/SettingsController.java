@@ -1,6 +1,7 @@
 package com.tamilquran.ift.controller;
 
 import com.tamilquran.ift.model.preference.PreferencesRepository;
+import com.tamilquran.ift.model.preference.ThemePreferences;
 
 public class SettingsController {
 
@@ -36,5 +37,17 @@ public class SettingsController {
 
     public void setArabicFontSize(int size) {
         repository.setArabicFontSize(Math.max(10, size));
+    }
+
+    public ThemePreferences getThemePreferences() {
+        return repository.getThemePreferences();
+    }
+
+    public void setThemeMode(String mode) {
+        repository.getThemePreferences().setThemeMode(mode);
+    }
+
+    public void clearCustomColors() {
+        repository.getThemePreferences().clearCustomColors();
     }
 }

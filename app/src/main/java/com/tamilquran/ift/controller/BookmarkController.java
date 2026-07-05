@@ -31,6 +31,13 @@ public class BookmarkController {
         }, callback);
     }
 
+    public void updateBookmarkNameAsync(int sura, int ayah, String name, Callback<Void> callback) {
+        repository.runAsync(() -> {
+            repository.setBookmarkName(sura, ayah, name);
+            return null;
+        }, callback);
+    }
+
     public SuraController.QuickGotoResult validateManualBookmark(String suraText, String ayahText) {
         return suraController.validateFavoriteAyah(suraText, ayahText);
     }

@@ -9,12 +9,20 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.utils.NetworkUtils;
+import com.tamilquran.ift.utils.ThemeHelper;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        ThemeHelper.refreshPalette(this);
         super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        ThemeHelper.applyToActivity(this);
     }
 
     protected void showToast(String message) {

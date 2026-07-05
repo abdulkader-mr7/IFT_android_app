@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -15,14 +16,17 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.tamilquran.ift.AppContainer;
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.controller.BookmarkController;
+import com.tamilquran.ift.controller.ReadingHistoryController;
 import com.tamilquran.ift.controller.SuraController;
 import com.tamilquran.ift.model.entity.VerseRow;
 import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.model.repository.QuranRepository;
 import com.tamilquran.ift.view.adapter.VerseListAdapter;
+import com.tamilquran.ift.view.dialog.DialogUtils;
 
 import com.tamilquran.ift.utils.ShareUtils;
 
@@ -32,6 +36,7 @@ public class SuraDetailActivity extends BaseDrawerActivity {
 
     public static final String EXTRA_SURA_NO = "surano";
     public static final String EXTRA_AYAH_NO = "ayahno";
+    public static final String EXTRA_EXPLICIT_JUMP = "explicit_jump";
 
     private SuraController suraController;
     private BookmarkController bookmarkController;
@@ -42,6 +47,9 @@ public class SuraDetailActivity extends BaseDrawerActivity {
     private int scrollPosition;
     private PreferencesRepository.DisplaySettings displaySettings;
     private Menu optionsMenu;
+    private ReadingHistoryController.ReadingSession readingSession;
+    private ReadingHistoryController.ContinueOffer pendingContinueOffer;
+    private boolean explicitJump;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -56,15 +64,21 @@ public class SuraDetailActivity extends BaseDrawerActivity {
 
         suraNo = getIntent().getIntExtra(EXTRA_SURA_NO, 1);
         scrollPosition = getIntent().getIntExtra(EXTRA_AYAH_NO, 0);
+        explicitJump = getIntent().getBooleanExtra(EXTRA_EXPLICIT_JUMP, scrollPosition > 0);
         if (suraNo < 1 || suraNo > 114) {
             suraNo = 1;
         }
+
+        readingSession = suraController.onSuraOpened(suraNo, scrollPosition);
+        pendingContinueOffer = explicitJump
+                ? null
+                : suraController.getContinueOffer(suraNo, scrollPosition);
 
         verseList = findViewById(R.id.suradetail_list);
         verseList.setLayoutManager(new LinearLayoutManager(this));
         adapter = new VerseListAdapter();
         adapter.setFontSizes(displaySettings.tamilFontSize, displaySettings.arabicFontSize);
-        adapter.setVerseActions(true, false, false, true, true);
+        adapter.setVerseActions(true, false, false, false, true, true);
         adapter.setOnVerseActionListener(this::performVerseAction);
         adapter.setOnVerseInteractionListener(new VerseListAdapter.OnVerseInteractionListener() {
             @Override
@@ -87,13 +101,24 @@ public class SuraDetailActivity extends BaseDrawerActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        LinearLayoutManager layoutManager = (LinearLayoutManager) verseList.getLayoutManager();
-        if (layoutManager != null) {
-            int position = layoutManager.findFirstVisibleItemPosition();
-            if (position >= 0) {
-                suraController.saveLastRead(suraNo, position);
-            }
+        finishCurrentSession();
+    }
+
+    private void finishCurrentSession() {
+        int position = getCurrentListPosition();
+        if (position >= 0 && readingSession != null) {
+            suraController.onSuraPaused(suraNo, position, readingSession);
+            readingSession = null;
         }
+    }
+
+    private int getCurrentListPosition() {
+        LinearLayoutManager layoutManager = (LinearLayoutManager) verseList.getLayoutManager();
+        if (layoutManager == null) {
+            return scrollPosition;
+        }
+        int position = layoutManager.findFirstVisibleItemPosition();
+        return position >= 0 ? position : scrollPosition;
     }
 
     @Override
@@ -104,6 +129,10 @@ public class SuraDetailActivity extends BaseDrawerActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (readingSession == null) {
+            readingSession = new ReadingHistoryController.ReadingSession(
+                    System.currentTimeMillis(), getCurrentListPosition());
+        }
         PreferencesRepository.DisplaySettings latest =
                 AppContainer.getInstance(this).getQuranRepository()
                         .getPreferencesRepository().getDisplaySettings();
@@ -140,17 +169,11 @@ public class SuraDetailActivity extends BaseDrawerActivity {
             return true;
         }
         if (id == R.id.menu_prev) {
-            suraNo--;
-            loadVerses(0);
-            updateTitle();
-            updateNavButtons();
+            switchToSura(suraNo - 1);
             return true;
         }
         if (id == R.id.menu_next) {
-            suraNo++;
-            loadVerses(0);
-            updateTitle();
-            updateNavButtons();
+            switchToSura(suraNo + 1);
             return true;
         }
         if (id == R.id.menu_settings) {
@@ -225,9 +248,7 @@ public class SuraDetailActivity extends BaseDrawerActivity {
                         row.bookmarked = true;
                         adapter.notifyItemChanged(position);
                     }
-                    Toast.makeText(SuraDetailActivity.this,
-                            added ? R.string.bookmark_saved : R.string.bookmark_already_saved,
-                            Toast.LENGTH_SHORT).show();
+                    showBookmarkSavedSnackbar(suraNo, row.ayah, added);
                 }
             }
 
@@ -239,6 +260,21 @@ public class SuraDetailActivity extends BaseDrawerActivity {
                 }
             }
         });
+    }
+
+    private void showBookmarkSavedSnackbar(int sura, int ayah, boolean newlyAdded) {
+        View anchor = verseList != null ? verseList : findViewById(android.R.id.content);
+        int message = newlyAdded ? R.string.bookmark_saved : R.string.bookmark_already_saved;
+        Snackbar.make(anchor, message, Snackbar.LENGTH_LONG)
+                .setAction(R.string.bookmark_name_action, v ->
+                        DialogUtils.showBookmarkNameDialog(
+                                SuraDetailActivity.this,
+                                bookmarkController,
+                                sura,
+                                ayah,
+                                null,
+                                null))
+                .show();
     }
 
     private void shareText(String text) {
@@ -257,8 +293,40 @@ public class SuraDetailActivity extends BaseDrawerActivity {
                 return;
             }
             verses = rows;
-            adapter.submitList(rows, () -> verseList.scrollToPosition(scrollTo));
+            adapter.submitList(rows, () -> {
+                verseList.scrollToPosition(scrollTo);
+                maybeShowContinueSnackbar();
+            });
         });
+    }
+
+    private void switchToSura(int newSuraNo) {
+        if (newSuraNo < 1 || newSuraNo > 114) {
+            return;
+        }
+        finishCurrentSession();
+        suraNo = newSuraNo;
+        scrollPosition = 0;
+        explicitJump = false;
+        readingSession = suraController.onSuraOpened(suraNo, 0);
+        pendingContinueOffer = suraController.getContinueOffer(suraNo, 0);
+        loadVerses(0);
+        updateTitle();
+        updateNavButtons();
+    }
+
+    private void maybeShowContinueSnackbar() {
+        if (pendingContinueOffer == null) {
+            return;
+        }
+        ReadingHistoryController.ContinueOffer offer = pendingContinueOffer;
+        pendingContinueOffer = null;
+        View anchor = verseList != null ? verseList : findViewById(android.R.id.content);
+        String message = getString(R.string.continue_reading_message, offer.sura, offer.ayah);
+        Snackbar.make(anchor, message, Snackbar.LENGTH_LONG)
+                .setAction(R.string.continue_reading_action, v ->
+                        verseList.scrollToPosition(offer.listPosition))
+                .show();
     }
 
     private void updateTitle() {

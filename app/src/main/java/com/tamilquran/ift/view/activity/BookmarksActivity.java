@@ -25,6 +25,7 @@ import com.tamilquran.ift.model.entity.VerseRow;
 import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.utils.ShareUtils;
 import com.tamilquran.ift.view.adapter.VerseListAdapter;
+import com.tamilquran.ift.view.dialog.DialogUtils;
 
 public class BookmarksActivity extends BaseDrawerActivity {
 
@@ -37,6 +38,7 @@ public class BookmarksActivity extends BaseDrawerActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setAllowExitDialog(false);
+        setupBottomNavigation(R.id.bottom_bookmarks);
         inflateContent(R.layout.suradetail);
 
         AppContainer container = AppContainer.getInstance(this);
@@ -52,12 +54,12 @@ public class BookmarksActivity extends BaseDrawerActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new VerseListAdapter();
         adapter.setFontSizes(displaySettings.tamilFontSize, displaySettings.arabicFontSize);
-        adapter.setVerseActions(false, true, true, true, true);
+        adapter.setVerseActions(false, true, true, false, true, true);
         adapter.setOnVerseActionListener(this::performVerseAction);
         adapter.setOnVerseInteractionListener(new VerseListAdapter.OnVerseInteractionListener() {
             @Override
             public void onVerseClick(int position, VerseRow row) {
-                Toast.makeText(BookmarksActivity.this, R.string.ayah_hint, Toast.LENGTH_SHORT).show();
+                navigationController.openSuraDetailAtAyah(row.sura, row.ayah);
             }
 
             @Override
@@ -181,6 +183,9 @@ public class BookmarksActivity extends BaseDrawerActivity {
             case VerseListAdapter.ACTION_REMOVE:
                 removeBookmark(row);
                 break;
+            case VerseListAdapter.ACTION_EDIT:
+                showEditBookmarkNameDialog(row);
+                break;
             case VerseListAdapter.ACTION_GOTO:
                 navigationController.openSuraDetailAtAyah(row.sura, row.ayah);
                 break;
@@ -193,6 +198,16 @@ public class BookmarksActivity extends BaseDrawerActivity {
             default:
                 break;
         }
+    }
+
+    private void showEditBookmarkNameDialog(VerseRow row) {
+        DialogUtils.showBookmarkNameDialog(
+                this,
+                bookmarkController,
+                row.sura,
+                row.ayah,
+                row.bookmarkName,
+                this::reloadBookmarks);
     }
 
     private void removeBookmark(VerseRow row) {

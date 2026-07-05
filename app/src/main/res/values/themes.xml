@@ -1,27 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.IFT" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/ift_purple</item>
+        <item name="colorPrimary">@color/ift_primary</item>
         <item name="colorPrimaryContainer">@color/ift_purple_light</item>
-        <item name="colorSecondary">@color/ift_green</item>
-        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/ift_secondary</item>
+        <item name="colorOnPrimary">@color/ift_on_primary</item>
         <item name="colorSurface">@color/ift_surface</item>
-        <item name="colorOnSurface">@color/ift_text_primary</item>
+        <item name="colorOnSurface">@color/ift_on_surface</item>
         <item name="android:colorBackground">@color/ift_background</item>
-        <item name="android:textColorPrimary">@color/ift_text_primary</item>
-        <item name="android:textColorSecondary">@color/ift_text_secondary</item>
+        <item name="android:textColorPrimary">@color/ift_on_surface</item>
+        <item name="android:textColorSecondary">@color/ift_on_surface_variant</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 
-    <style name="Theme.IFT.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />
+    <style name="Theme.IFT.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@color/ift_on_primary</item>
+        <item name="android:textColorPrimary">@color/ift_on_primary</item>
+    </style>
     <style name="Theme.IFT.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
 
     <style name="TextAppearance.IFT.Title" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textColor">@color/ift_accent_text</item>
+        <item name="android:textColor">@color/ift_primary</item>
     </style>
 
     <style name="TextAppearance.IFT.Body" parent="TextAppearance.Material3.BodyLarge">
-        <item name="android:textColor">@color/ift_text_primary</item>
+        <item name="android:textColor">@color/ift_on_surface</item>
     </style>
 </resources>

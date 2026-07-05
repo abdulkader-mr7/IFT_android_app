@@ -1,28 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#800080</color>
-    <color name="colorPrimaryDark">#5A005A</color>
-    <color name="colorAccent">#006600</color>
-
-    <color name="ift_purple">#800080</color>
-    <color name="ift_purple_dark">#5A005A</color>
-    <color name="ift_purple_light">#B366B3</color>
-    <color name="ift_green">#006600</color>
-
+    <!-- Core palette (light) -->
+    <color name="ift_primary">#6A1B9A</color>
+    <color name="ift_secondary">#2E7D32</color>
     <color name="ift_background">#FFFFFFFF</color>
-    <color name="ift_surface">#FFFFFFFF</color>
-    <color name="ift_text_primary">#FF000000</color>
-    <color name="ift_text_secondary">#FF424242</color>
-    <color name="ift_accent_text">#800080</color>
-    <color name="ift_bismillah">#800080</color>
-    <color name="ift_highlight">#FFFFFF00</color>
-    <color name="ift_divider">#FF0000FF</color>
-    <color name="ift_search_field_bg">#B3FBB1</color>
-    <color name="ift_book_title">#FF0000</color>
-    <color name="ift_book_author">#000066</color>
-    <color name="ift_book_size">#016417</color>
-    <color name="ift_icon_tint">#FF000000</color>
-    <color name="ift_chip_bg">#FFF5F5F5</color>
+    <color name="ift_surface">#FFF5F5F5</color>
+    <color name="ift_on_primary">#FFFFFFFF</color>
+    <color name="ift_on_primary_muted">#B3FFFFFF</color>
+    <color name="ift_on_surface">#FF1A1A1A</color>
+    <color name="ift_on_surface_variant">#FF616161</color>
+
+    <!-- Legacy aliases -->
+    <color name="colorPrimary">@color/ift_primary</color>
+    <color name="colorPrimaryDark">#4A148C</color>
+    <color name="colorAccent">@color/ift_secondary</color>
+    <color name="ift_purple">@color/ift_primary</color>
+    <color name="ift_purple_dark">#4A148C</color>
+    <color name="ift_purple_light">#9C4DCC</color>
+    <color name="ift_green">@color/ift_secondary</color>
+
+    <color name="ift_text_primary">@color/ift_on_surface</color>
+    <color name="ift_text_secondary">@color/ift_on_surface_variant</color>
+    <color name="ift_accent_text">@color/ift_primary</color>
+    <color name="ift_bismillah">@color/ift_primary</color>
+    <color name="ift_highlight">#FFFFF176</color>
+    <color name="ift_divider">@color/ift_divider_line</color>
+    <color name="ift_search_field_bg">@color/ift_surface</color>
+    <color name="ift_book_title">@color/ift_primary</color>
+    <color name="ift_book_author">@color/ift_on_surface_variant</color>
+    <color name="ift_book_size">@color/ift_secondary</color>
+    <color name="ift_icon_tint">@color/ift_on_surface</color>
+    <color name="ift_chip_bg">@color/ift_surface</color>
     <color name="ift_chip_border">#FFE0E0E0</color>
     <color name="ift_chip_number_bg">#FFEDE7F6</color>
     <color name="ift_divider_line">#FFE0E0E0</color>

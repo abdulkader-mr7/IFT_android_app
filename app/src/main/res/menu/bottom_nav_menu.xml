@@ -5,6 +5,10 @@
         android:icon="@mipmap/ic_toc_black"
         android:title="@string/home_title" />
     <item
+        android:id="@+id/bottom_bookmarks"
+        android:icon="@mipmap/ic_bookmark"
+        android:title="@string/menu_bookmark" />
+    <item
         android:id="@+id/bottom_settings"
         android:icon="@mipmap/ic_settings_black_24dp"
         android:title="@string/menu_settings" />

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="6dp">
+
+    <View
+        android:id="@+id/colorSwatch"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_color_swatch" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/colorLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ift_on_surface"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/colorHexInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="#6A1B9A"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/ift_on_surface"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/colorPickButton"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_pick_color" />
+</LinearLayout>

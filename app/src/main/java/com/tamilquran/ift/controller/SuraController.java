@@ -11,9 +11,15 @@ import java.util.List;
 public class SuraController {
 
     private final QuranRepository repository;
+    private final ReadingHistoryController readingHistoryController;
 
     public SuraController(QuranRepository repository) {
         this.repository = repository;
+        this.readingHistoryController = repository.getReadingHistoryController();
+    }
+
+    public ReadingHistoryController getReadingHistoryController() {
+        return readingHistoryController;
     }
 
     public void loadSuraHeadersAsync(Callback<List<SuraHeader>> callback) {
@@ -37,7 +43,35 @@ public class SuraController {
     }
 
     public void saveLastRead(int sura, int listPosition) {
-        repository.getPreferencesRepository().saveLastRead(sura, listPosition);
+        ReadingHistoryController.ReadingSession session =
+                new ReadingHistoryController.ReadingSession(System.currentTimeMillis(), listPosition);
+        readingHistoryController.onSuraPaused(sura, listPosition, session);
+    }
+
+    public ReadingHistoryController.ReadingSession onSuraOpened(int sura, int intentListPosition) {
+        return readingHistoryController.onSuraOpened(sura, intentListPosition);
+    }
+
+    public ReadingHistoryController.ContinueOffer getContinueOffer(int sura, int intentListPosition) {
+        return readingHistoryController.getContinueOffer(sura, intentListPosition);
+    }
+
+    public void onSuraPaused(int sura, int listPosition,
+                             ReadingHistoryController.ReadingSession session) {
+        readingHistoryController.onSuraPaused(sura, listPosition, session);
+    }
+
+    public List<ReadingHistoryController.HomeSlot> getHomeReadingSlots() {
+        return readingHistoryController.getHomeSlots();
+    }
+
+    public int[] getLastRead() {
+        List<ReadingHistoryController.HomeSlot> slots = getHomeReadingSlots();
+        if (slots.isEmpty()) {
+            return new int[]{0, 0};
+        }
+        ReadingHistoryController.HomeSlot primary = slots.get(0);
+        return new int[]{primary.sura, primary.listPosition};
     }
 
     public void saveLastReadAyah(int sura, int ayah) {
@@ -45,13 +79,6 @@ public class SuraController {
             return;
         }
         saveLastRead(sura, VersePositionHelper.ayahToListPosition(sura, ayah));
-    }
-
-    public int[] getLastRead() {
-        return new int[]{
-                repository.getPreferencesRepository().getLastReadSura(),
-                repository.getPreferencesRepository().getLastReadPosition()
-        };
     }
 
     public QuickGotoResult validateQuickGoto(String suraText, String ayahText) {

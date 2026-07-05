@@ -20,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Tamil Font Size :-"
-        android:textColor="@color/ift_text_primary"
+        android:textColor="@color/ift_on_surface"
         android:textStyle="bold"  />
 
    <SeekBar android:id="@+id/seek"
@@ -33,14 +33,14 @@
     <TextView android:id="@+id/progress"
        	android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/ift_text_primary" />
+        android:textColor="@color/ift_on_surface" />
         
       <TextView
         android:id="@+id/textViewArabic"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Arabic Font Size :-"
-        android:textColor="@color/ift_text_primary"
+        android:textColor="@color/ift_on_surface"
         android:textStyle="bold"  />
 
    <SeekBar android:id="@+id/seekArabic"
@@ -53,7 +53,7 @@
     <TextView android:id="@+id/progressArabic"
        	android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/ift_text_primary" />
+        android:textColor="@color/ift_on_surface" />
         
     
  
@@ -63,7 +63,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Show :-"
-        android:textColor="@color/ift_text_primary"
+        android:textColor="@color/ift_on_surface"
         android:textStyle="bold" />
 
     <Switch
@@ -71,7 +71,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Arabic Text       :"
-        android:textColor="@color/ift_text_primary"
+        android:textColor="@color/ift_on_surface"
         android:textStyle="italic" />
 
     <Switch
@@ -79,11 +79,52 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Tamil Translation :"
-        android:textColor="@color/ift_text_primary"
+        android:textColor="@color/ift_on_surface"
         android:textStyle="italic" />
-    
 
-<TextView android:id="@+id/TextView02" android:layout_height="wrap_content" android:layout_width="match_parent" android:textColor="@color/ift_text_primary" android:textStyle="bold"></TextView>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/settings_theme_mode"
+        android:textColor="@color/ift_on_surface"
+        android:textStyle="bold" />
+
+    <Spinner
+        android:id="@+id/themeModeSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/settings_colors_temp"
+        android:textColor="@color/ift_on_surface"
+        android:textStyle="bold" />
+
+    <include
+        android:id="@+id/colorPrimaryRow"
+        layout="@layout/item_color_setting_row" />
+
+    <include
+        android:id="@+id/colorSecondaryRow"
+        layout="@layout/item_color_setting_row" />
+
+    <include
+        android:id="@+id/colorBackgroundRow"
+        layout="@layout/item_color_setting_row" />
+
+    <Button
+        android:id="@+id/resetColorsButton"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/settings_reset_colors" />
+
+    <TextView android:id="@+id/TextView02" android:layout_height="wrap_content" android:layout_width="match_parent" android:textColor="@color/ift_text_primary" android:textStyle="bold"></TextView>
 <Button android:text="@string/rate_app" android:id="@+id/Button01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"></Button>
 
 <TextView
@@ -93,7 +134,7 @@
     android:layout_gravity="bottom|center"
     android:gravity="bottom"
     android:text="v3.4"
-    android:textColor="@color/ift_text_secondary" >
+    android:textColor="@color/ift_on_surface_variant" >
 
 </TextView>
 </LinearLayout>

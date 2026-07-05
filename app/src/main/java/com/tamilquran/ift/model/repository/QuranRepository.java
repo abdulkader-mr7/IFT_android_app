@@ -5,12 +5,14 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.tamilquran.ift.controller.ReadingHistoryController;
 import com.tamilquran.ift.model.Callback;
 import com.tamilquran.ift.model.database.QuranDatabase;
 import com.tamilquran.ift.model.entity.SuraHeader;
 import com.tamilquran.ift.model.entity.SuraHeaderEntity;
 import com.tamilquran.ift.model.entity.VerseEntity;
 import com.tamilquran.ift.model.entity.VerseRow;
+import com.tamilquran.ift.model.preference.BookmarkNameStore;
 import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.utils.VerseFormatter;
 
@@ -27,6 +29,7 @@ public class QuranRepository {
     private final PreferencesRepository preferencesRepository;
     private final ExecutorService executor;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private ReadingHistoryController readingHistoryController;
 
     public QuranRepository(Context context, ExecutorService executor) {
         this.database = QuranDatabase.getInstance(context);
@@ -36,6 +39,14 @@ public class QuranRepository {
 
     public PreferencesRepository getPreferencesRepository() {
         return preferencesRepository;
+    }
+
+    public ReadingHistoryController getReadingHistoryController() {
+        if (readingHistoryController == null) {
+            readingHistoryController = new ReadingHistoryController(
+                    preferencesRepository.getReadingHistoryStore());
+        }
+        return readingHistoryController;
     }
 
     public List<SuraHeader> getSuraHeaders() {
@@ -69,6 +80,7 @@ public class QuranRepository {
 
     public List<VerseRow> getBookmarks() {
         PreferencesRepository.DisplaySettings settings = preferencesRepository.getDisplaySettings();
+        BookmarkNameStore bookmarkNames = preferencesRepository.getBookmarkNameStore();
         List<VerseEntity> entities = database.getFavorites();
         List<VerseRow> rows = new ArrayList<>();
         for (VerseEntity entity : entities) {
@@ -76,7 +88,9 @@ public class QuranRepository {
                     ? entity.sura + ":" + entity.ayah + ". " + entity.tamilContent : "";
             String arabic = settings.showArabic
                     ? entity.arabicContent + "  ﴿" + entity.sura + ":" + entity.ayah + "﴾" : "";
-            rows.add(new VerseRow(entity.sura, entity.ayah, tamil, arabic, false, true));
+            String bookmarkName = bookmarkNames.getName(entity.sura, entity.ayah);
+            rows.add(new VerseRow(entity.sura, entity.ayah, tamil, arabic, false, true,
+                    bookmarkName.isEmpty() ? null : bookmarkName));
         }
         return rows;
     }
@@ -96,6 +110,11 @@ public class QuranRepository {
 
     public void removeBookmark(int sura, int ayah) {
         setFavorite(sura, ayah, false);
+        preferencesRepository.getBookmarkNameStore().removeName(sura, ayah);
+    }
+
+    public void setBookmarkName(int sura, int ayah, String name) {
+        preferencesRepository.getBookmarkNameStore().setName(sura, ayah, name);
     }
 
     public int countSearchResults(String query) {

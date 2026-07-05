@@ -16,6 +16,30 @@
     <string name="bookmark_saved">புத்தகக்குறி சேமிக்கப்பட்டது</string>
     <string name="bookmark_already_saved">இந்த ஆயத் ஏற்கனவே புத்தகக்குறியில் உள்ளது</string>
     <string name="bookmark_removed">புத்தகக்குறி நீக்கப்பட்டது</string>
+    <string name="bookmark_name_hint">புத்தகக்குறி பெயர்</string>
+    <string name="bookmark_name_action">பெயர்</string>
+    <string name="bookmark_edit_name">பெயரைத் திருத்து</string>
+    <string name="bookmark_name_saved">புத்தகக்குறி பெயர் சேமிக்கப்பட்டது</string>
+    <string name="continue_reading_message">%1$d:%2$d இலிருந்து தொடரவா?</string>
+    <string name="continue_reading_action">தொடர்</string>
+
+    <string name="settings_theme_mode">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_colors_temp">Colors (temp team preview)</string>
+    <string name="settings_color_primary">Primary</string>
+    <string name="settings_color_secondary">Secondary</string>
+    <string name="settings_color_background">Background</string>
+    <string name="settings_pick_color">Pick</string>
+    <string name="settings_reset_colors">Reset to defaults</string>
+    <string name="settings_invalid_color">Invalid hex color</string>
+
+    <string-array name="settings_theme_modes">
+        <item>@string/settings_theme_system</item>
+        <item>@string/settings_theme_light</item>
+        <item>@string/settings_theme_dark</item>
+    </string-array>
     <string name="added_favourite">பிடித்தவையில் சேர்க்கப்பட்டது</string>
     <string name="deleted">நீக்கப்பட்டது</string>
     <string name="copied">நகலெடுக்கப்பட்டது</string>
@@ -40,10 +64,10 @@
     <string name="rate_app">இந்த பயன்பாட்டை மதிப்பிடுங்கள்</string>
 
     <string name="home_title">முகப்பு</string>
-    <string name="home_last_read">கடைசியாக வாசித்தது</string>
+    <string name="home_last_read">சமீப வாசிப்பு</string>
     <string name="home_quick_links">விரைவு இணைப்புகள்</string>
     <string name="home_sura_list_title">ஸூரா அட்டவணை</string>
-    <string name="home_no_last_read">புத்தகக்குறி இல்லை</string>
+    <string name="home_no_last_read">இன்னும் வாசிப்பு இல்லை</string>
     <string name="home_card_quran">குர்ஆன் அட்டவணை</string>
     <string name="home_card_search">தேடல்</string>
     <string name="home_card_favourite">பிடித்தவை</string>

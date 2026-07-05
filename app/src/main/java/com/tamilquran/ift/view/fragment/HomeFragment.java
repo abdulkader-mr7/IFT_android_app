@@ -22,15 +22,19 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.tamilquran.ift.AppContainer;
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.controller.NavigationController;
+import com.tamilquran.ift.controller.ReadingHistoryController;
 import com.tamilquran.ift.controller.SuraController;
 import com.tamilquran.ift.model.Callback;
 import com.tamilquran.ift.model.entity.SuraHeader;
 import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.model.repository.QuranRepository;
+import com.tamilquran.ift.utils.SuraNameHelper;
+import com.tamilquran.ift.utils.SuraProgressHelper;
 import com.tamilquran.ift.utils.VersePositionHelper;
 import com.tamilquran.ift.view.activity.BaseDrawerActivity;
 import com.tamilquran.ift.view.adapter.QuickLinkAdapter;
 import com.tamilquran.ift.view.adapter.SuraListAdapter;
+import com.tamilquran.ift.view.widget.ProgressChipView;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -90,7 +94,7 @@ public class HomeFragment extends BaseFragment {
         quickLinksRecycler.setAdapter(quickLinkAdapter);
 
         loadSuraHeaders();
-        updateLastReadChip();
+        updateReadingHistoryChips();
 
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
@@ -101,10 +105,6 @@ public class HomeFragment extends BaseFragment {
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 int id = menuItem.getItemId();
-                if (id == R.id.gotobookmark) {
-                    navigationController.openDestination(R.id.gotobookmark, false);
-                    return true;
-                }
                 if (id == R.id.quicksarch) {
                     navigationController.openDestination(R.id.nav_search, false);
                     return true;
@@ -120,7 +120,7 @@ public class HomeFragment extends BaseFragment {
         if (getActivity() instanceof BaseDrawerActivity) {
             ((BaseDrawerActivity) getActivity()).setToolbarTitle(getString(R.string.app_name));
         }
-        updateLastReadChip();
+        updateReadingHistoryChips();
     }
 
     private void loadSuraHeaders() {
@@ -133,7 +133,7 @@ public class HomeFragment extends BaseFragment {
                 suraHeaders = headers;
                 suraAdapter.submitList(headers);
                 quickLinkAdapter.submitList(buildQuickLinks(headers));
-                updateLastReadChip();
+                updateReadingHistoryChips();
             }
 
             @Override
@@ -169,39 +169,58 @@ public class HomeFragment extends BaseFragment {
         return name.substring(0, 16) + "…";
     }
 
-    private void updateLastReadChip() {
+    private void updateReadingHistoryChips() {
         if (lastReadContainer == null) {
             return;
         }
         lastReadContainer.removeAllViews();
-        int[] lastRead = suraController.getLastRead();
-        if (lastRead[0] == 0) {
-            addChip(lastReadContainer, getString(R.string.home_no_last_read), 0, false);
+        List<ReadingHistoryController.HomeSlot> slots = suraController.getHomeReadingSlots();
+        if (slots.isEmpty()) {
+            addChip(lastReadContainer, getString(R.string.home_no_last_read), 0, 0, 0f, false, false);
             return;
         }
-        String label = "ஸூரா " + lastRead[0];
+        Map<Integer, SuraHeader> byNo = new HashMap<>();
         for (SuraHeader header : suraHeaders) {
-            if (header.suraNo == lastRead[0]) {
-                int ayah = VersePositionHelper.listPositionToAyah(lastRead[0], lastRead[1]);
-                if (ayah > 0) {
-                    label = header.name + " " + lastRead[0] + ":" + ayah;
-                } else {
-                    label = header.name;
-                }
-                break;
-            }
+            byNo.put(header.suraNo, header);
         }
-        addChip(lastReadContainer, label, lastRead[0], true);
+        for (ReadingHistoryController.HomeSlot slot : slots) {
+            String label = buildSlotLabel(slot, byNo.get(slot.sura));
+            SuraHeader header = byNo.get(slot.sura);
+            float progress = header != null
+                    ? SuraProgressHelper.computeFraction(
+                            slot.sura, slot.listPosition, header.verseCount)
+                    : 0f;
+            addChip(lastReadContainer, label, slot.sura, slot.listPosition, progress,
+                    true, slot.primary);
+        }
     }
 
-    private void addChip(LinearLayout container, String label, int suraNo, boolean clickable) {
-        TextView chip = (TextView) LayoutInflater.from(requireContext())
-                .inflate(R.layout.item_quick_link_chip, container, false);
-        chip.setText(label);
+    private String buildSlotLabel(ReadingHistoryController.HomeSlot slot, SuraHeader header) {
+        int ayah = VersePositionHelper.listPositionToAyah(slot.sura, slot.listPosition);
+        String name = header != null
+                ? SuraNameHelper.displayName(header.name)
+                : ("ஸூரா " + slot.sura);
+        if (ayah > 0) {
+            return name + " " + slot.sura + ":" + ayah;
+        }
+        return name;
+    }
+
+    private void addChip(LinearLayout container, String label, int suraNo, int listPosition,
+                         float progress, boolean clickable, boolean primary) {
+        View chipRoot = LayoutInflater.from(requireContext())
+                .inflate(R.layout.item_reading_history_chip, container, false);
+        ProgressChipView chip = (ProgressChipView) chipRoot;
+        TextView chipText = chipRoot.findViewById(R.id.chipText);
+        chipText.setText(label);
+        chip.setProgress(progress);
+        chip.setPrimary(primary);
+        if (primary) {
+            chipText.setTypeface(chipText.getTypeface(), android.graphics.Typeface.BOLD);
+        }
         if (clickable && suraNo > 0) {
-            int position = suraController.getLastRead()[1];
             chip.setOnClickListener(v ->
-                    navigationController.openSuraDetail(suraNo, position));
+                    navigationController.openSuraDetailAtPosition(suraNo, listPosition));
         } else {
             chip.setAlpha(0.7f);
         }

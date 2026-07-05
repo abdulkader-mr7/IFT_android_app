@@ -3,6 +3,7 @@ package com.tamilquran.ift.view.activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.View;
 import android.widget.FrameLayout;
 
@@ -16,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.tamilquran.ift.R;
 import com.tamilquran.ift.controller.NavigationController;
+import com.tamilquran.ift.utils.ThemeHelper;
 import com.tamilquran.ift.view.dialog.DialogUtils;
 
 public abstract class BaseDrawerActivity extends BaseActivity {
@@ -65,14 +67,26 @@ public abstract class BaseDrawerActivity extends BaseActivity {
         ViewCompat.requestApplyInsets(bottomNav);
     }
 
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        ThemeHelper.applyToolbarStyle(this);
+        return super.onPrepareOptionsMenu(menu);
+    }
+
     protected void setupBottomNavigation(int selectedItemId) {
         bottomNav.setVisibility(View.VISIBLE);
         View homeButton = findViewById(R.id.bottom_home);
+        View bookmarksButton = findViewById(R.id.bottom_bookmarks);
         View settingsButton = findViewById(R.id.bottom_settings);
-        updateBottomNavSelection(homeButton, settingsButton, selectedItemId);
+        updateBottomNavSelection(homeButton, bookmarksButton, settingsButton, selectedItemId);
         homeButton.setOnClickListener(v -> {
             if (selectedItemId != R.id.bottom_home) {
                 navigationController.openDestination(R.id.bottom_home, true);
+            }
+        });
+        bookmarksButton.setOnClickListener(v -> {
+            if (selectedItemId != R.id.bottom_bookmarks) {
+                navigationController.openDestination(R.id.bottom_bookmarks, true);
             }
         });
         settingsButton.setOnClickListener(v -> {
@@ -82,8 +96,10 @@ public abstract class BaseDrawerActivity extends BaseActivity {
         });
     }
 
-    private void updateBottomNavSelection(View homeButton, View settingsButton, int selectedItemId) {
+    private void updateBottomNavSelection(View homeButton, View bookmarksButton,
+                                          View settingsButton, int selectedItemId) {
         homeButton.setSelected(selectedItemId == R.id.bottom_home);
+        bookmarksButton.setSelected(selectedItemId == R.id.bottom_bookmarks);
         settingsButton.setSelected(selectedItemId == R.id.bottom_settings);
     }
 

@@ -89,10 +89,6 @@ public class SuraIndexFragment extends BaseFragment {
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 int id = menuItem.getItemId();
-                if (id == R.id.gotobookmark) {
-                    navigationController.openDestination(R.id.gotobookmark, false);
-                    return true;
-                }
                 if (id == R.id.quicksarch) {
                     showQuickGotoDialog();
                     return true;
@@ -120,7 +116,7 @@ public class SuraIndexFragment extends BaseFragment {
                         Toast.makeText(requireContext(), result.error, Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    navigationController.openSuraDetail(result.sura, result.ayah);
+                    navigationController.openSuraDetailAtPosition(result.sura, result.ayah);
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();

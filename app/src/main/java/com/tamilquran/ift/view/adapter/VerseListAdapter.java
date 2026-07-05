@@ -31,6 +31,7 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
     public static final int ACTION_SHARE = 2;
     public static final int ACTION_COPY = 3;
     public static final int ACTION_REMOVE = 4;
+    public static final int ACTION_EDIT = 5;
 
     @Nullable
     private String highlightQuery;
@@ -38,6 +39,7 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
     private int arabicFontSize = 24;
     private boolean showBookmarkAction;
     private boolean showRemoveAction;
+    private boolean showEditAction;
     private boolean showGotoAction;
     private boolean showShareAction;
     private boolean showCopyAction;
@@ -68,10 +70,11 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
         this.actionListener = listener;
     }
 
-    public void setVerseActions(boolean bookmark, boolean remove, boolean gotoAction,
-                                boolean share, boolean copy) {
+    public void setVerseActions(boolean bookmark, boolean remove, boolean edit,
+                                boolean gotoAction, boolean share, boolean copy) {
         showBookmarkAction = bookmark;
         showRemoveAction = remove;
+        showEditAction = edit;
         showGotoAction = gotoAction;
         showShareAction = share;
         showCopyAction = copy;
@@ -153,6 +156,14 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
             holder.arabic.setTextSize(1);
         }
 
+        if (row.bookmarkName != null && !row.bookmarkName.isEmpty()) {
+            holder.bookmarkName.setText(row.bookmarkName);
+            holder.bookmarkName.setVisibility(View.VISIBLE);
+        } else {
+            holder.bookmarkName.setText("");
+            holder.bookmarkName.setVisibility(View.GONE);
+        }
+
         bindActionButtons(holder, row);
 
         holder.itemView.setOnClickListener(v -> {
@@ -172,7 +183,7 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
     private void bindActionButtons(VerseViewHolder holder, VerseRow row) {
         boolean showActions = actionListener != null
                 && !row.bismillahRow
-                && (showBookmarkAction || showRemoveAction || showGotoAction
+                && (showBookmarkAction || showRemoveAction || showEditAction || showGotoAction
                 || showShareAction || showCopyAction);
         holder.verseActions.setVisibility(showActions ? View.VISIBLE : View.GONE);
         if (!showActions) {
@@ -181,6 +192,7 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
 
         bindBookmarkButton(holder.btnBookmark, showBookmarkAction, row, holder);
         setActionButton(holder.btnRemove, showRemoveAction, ACTION_REMOVE, holder, row);
+        setActionButton(holder.btnEdit, showEditAction, ACTION_EDIT, holder, row);
         setActionButton(holder.btnGoto, showGotoAction, ACTION_GOTO, holder, row);
         setActionButton(holder.btnShare, showShareAction, ACTION_SHARE, holder, row);
         setActionButton(holder.btnCopy, showCopyAction, ACTION_COPY, holder, row);
@@ -217,22 +229,26 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
     }
 
     static class VerseViewHolder extends RecyclerView.ViewHolder {
+        final TextView bookmarkName;
         final TextView tamil;
         final TextView arabic;
         final LinearLayout verseActions;
         final ImageButton btnBookmark;
         final ImageButton btnRemove;
+        final ImageButton btnEdit;
         final ImageButton btnGoto;
         final ImageButton btnShare;
         final ImageButton btnCopy;
 
         VerseViewHolder(@NonNull View itemView) {
             super(itemView);
+            bookmarkName = itemView.findViewById(R.id.txtBookmarkName);
             tamil = itemView.findViewById(R.id.txtTitle);
             arabic = itemView.findViewById(R.id.txtArabic);
             verseActions = itemView.findViewById(R.id.verseActions);
             btnBookmark = itemView.findViewById(R.id.btnBookmark);
             btnRemove = itemView.findViewById(R.id.btnRemove);
+            btnEdit = itemView.findViewById(R.id.btnEdit);
             btnGoto = itemView.findViewById(R.id.btnGoto);
             btnShare = itemView.findViewById(R.id.btnShare);
             btnCopy = itemView.findViewById(R.id.btnCopy);
@@ -250,7 +266,8 @@ public class VerseListAdapter extends ListAdapter<VerseRow, VerseListAdapter.Ver
                 public boolean areContentsTheSame(@NonNull VerseRow oldItem, @NonNull VerseRow newItem) {
                     return oldItem.tamilText.equals(newItem.tamilText)
                             && oldItem.arabicText.equals(newItem.arabicText)
-                            && oldItem.bookmarked == newItem.bookmarked;
+                            && oldItem.bookmarked == newItem.bookmarked
+                            && java.util.Objects.equals(oldItem.bookmarkName, newItem.bookmarkName);
                 }
             };
 }
