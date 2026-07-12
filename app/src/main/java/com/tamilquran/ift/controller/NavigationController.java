@@ -71,17 +71,17 @@ public class NavigationController {
             return true;
         }
         if (itemId == R.id.nav_site) {
-            openUrl("https://iftchennai.in/");
+            openUrl(activity.getString(R.string.website_url));
             return true;
         }
         if (itemId == R.id.nav_rate) {
-            openUrl("market://details?id=com.tamililquran.ift");
+            openUrl("market://details?id=in.iftchennai.tamilquran");
             return true;
         }
         if (itemId == R.id.nav_contact) {
             Intent intent = new Intent(Intent.ACTION_SENDTO);
-            intent.setData(Uri.parse("mailto:iftmobileapps@gmail.com"));
-            intent.putExtra(Intent.EXTRA_SUBJECT, "");
+            intent.setData(Uri.parse("mailto:" + activity.getString(R.string.feedback_email)));
+            intent.putExtra(Intent.EXTRA_SUBJECT, activity.getString(R.string.feedback_subject));
             if (intent.resolveActivity(activity.getPackageManager()) != null) {
                 activity.startActivity(intent);
             }

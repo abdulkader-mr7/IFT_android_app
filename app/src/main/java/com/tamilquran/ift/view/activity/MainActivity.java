@@ -21,4 +21,9 @@ public class MainActivity extends BaseDrawerActivity {
         }
         setToolbarTitle(getString(R.string.app_name));
     }
+
+    @Override
+    protected boolean isTopLevelScreen() {
+        return true;
+    }
 }

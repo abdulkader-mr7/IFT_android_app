@@ -171,9 +171,7 @@ public final class ThemeHelper {
     }
 
     private static PreferencesRepository preferences(Context context) {
-        return com.tamilquran.ift.AppContainer.getInstance(context)
-                .getQuranRepository()
-                .getPreferencesRepository();
+        return new PreferencesRepository(context.getApplicationContext());
     }
 
     public static final class ThemePalette {

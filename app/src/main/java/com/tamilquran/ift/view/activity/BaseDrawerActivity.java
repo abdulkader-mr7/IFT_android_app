@@ -36,6 +36,7 @@ public abstract class BaseDrawerActivity extends BaseActivity {
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        configureToolbarBranding(toolbar);
 
         contentFrame = findViewById(R.id.activity_frame);
         bottomNav = findViewById(R.id.bottomNav);
@@ -65,6 +66,35 @@ public abstract class BaseDrawerActivity extends BaseActivity {
             return windowInsets;
         });
         ViewCompat.requestApplyInsets(bottomNav);
+    }
+
+    private void configureToolbarBranding(Toolbar toolbar) {
+        if (isTopLevelScreen()) {
+            toolbar.setLogo(R.mipmap.ic_launcher);
+            toolbar.setNavigationIcon(null);
+            toolbar.setTitleMarginStart(dpToPx(8));
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setDisplayShowTitleEnabled(true);
+                getSupportActionBar().setTitle(R.string.app_name);
+            }
+            return;
+        }
+
+        toolbar.setLogo(null);
+        toolbar.setTitle("");
+        toolbar.setNavigationIcon(R.mipmap.ic_launcher);
+        toolbar.setNavigationOnClickListener(v -> finish());
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        }
+    }
+
+    protected boolean isTopLevelScreen() {
+        return false;
+    }
+
+    private int dpToPx(int dp) {
+        return Math.round(dp * getResources().getDisplayMetrics().density);
     }
 
     @Override

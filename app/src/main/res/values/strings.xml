@@ -34,6 +34,11 @@
     <string name="settings_pick_color">Pick</string>
     <string name="settings_reset_colors">Reset to defaults</string>
     <string name="settings_invalid_color">Invalid hex color</string>
+    <string name="settings_website">Website</string>
+    <string name="settings_feedback">Feedback</string>
+    <string name="feedback_email">iftchennai12@gmail.com</string>
+    <string name="feedback_subject">IFT Android App Feedback</string>
+    <string name="website_url">https://iftchennai.in</string>
 
     <string-array name="settings_theme_modes">
         <item>@string/settings_theme_system</item>

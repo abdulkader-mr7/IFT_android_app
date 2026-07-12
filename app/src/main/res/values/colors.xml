@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Core palette (light) -->
-    <color name="ift_primary">#6A1B9A</color>
+    <color name="ift_primary">#201B9A</color>
     <color name="ift_secondary">#2E7D32</color>
     <color name="ift_background">#FFFFFFFF</color>
     <color name="ift_surface">#FFF5F5F5</color>
@@ -12,11 +12,11 @@
 
     <!-- Legacy aliases -->
     <color name="colorPrimary">@color/ift_primary</color>
-    <color name="colorPrimaryDark">#4A148C</color>
+    <color name="colorPrimaryDark">#15135F</color>
     <color name="colorAccent">@color/ift_secondary</color>
     <color name="ift_purple">@color/ift_primary</color>
-    <color name="ift_purple_dark">#4A148C</color>
-    <color name="ift_purple_light">#9C4DCC</color>
+    <color name="ift_purple_dark">#15135F</color>
+    <color name="ift_purple_light">#4F55D8</color>
     <color name="ift_green">@color/ift_secondary</color>
 
     <color name="ift_text_primary">@color/ift_on_surface</color>

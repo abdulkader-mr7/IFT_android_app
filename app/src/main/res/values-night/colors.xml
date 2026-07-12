@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Bars: dark purple + white icons (matches light mode pattern) -->
-    <color name="ift_primary">#7B1FA2</color>
+    <!-- Bars: navy + white icons (matches light mode pattern) -->
+    <color name="ift_primary">#201B9A</color>
     <color name="ift_secondary">#81C784</color>
     <color name="ift_background">#FF121212</color>
     <color name="ift_surface">#FF1E1E1E</color>
@@ -10,8 +10,8 @@
     <color name="ift_on_surface">#FFE8E8E8</color>
     <color name="ift_on_surface_variant">#FFB0B0B0</color>
 
-    <!-- Lighter purple for text accents on dark backgrounds -->
-    <color name="ift_purple_light">#CE93D8</color>
+    <!-- Brighter blue-violet for accents on dark backgrounds -->
+    <color name="ift_purple_light">#B8C0FF</color>
     <color name="ift_accent_text">@color/ift_purple_light</color>
     <color name="ift_bismillah">@color/ift_purple_light</color>
     <color name="ift_highlight">#FFFFB74D</color>

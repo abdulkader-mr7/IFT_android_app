@@ -125,6 +125,23 @@
         android:text="@string/settings_reset_colors" />
 
     <TextView android:id="@+id/TextView02" android:layout_height="wrap_content" android:layout_width="match_parent" android:textColor="@color/ift_text_primary" android:textStyle="bold"></TextView>
+
+    <Button
+        android:id="@+id/websiteButton"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/settings_website" />
+
+    <Button
+        android:id="@+id/feedbackButton"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/settings_feedback" />
+
 <Button android:text="@string/rate_app" android:id="@+id/Button01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"></Button>
 
 <TextView

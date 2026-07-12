@@ -102,12 +102,28 @@ public class SettingsActivity extends BaseDrawerActivity implements SeekBar.OnSe
             recreateForThemeChange();
         });
 
+        Button websiteButton = findViewById(R.id.websiteButton);
+        websiteButton.setOnClickListener(v ->
+                openExternalUrl(getString(R.string.website_url)));
+
+        Button feedbackButton = findViewById(R.id.feedbackButton);
+        feedbackButton.setOnClickListener(v -> composeFeedbackEmail());
+
         Button rateButton = findViewById(R.id.Button01);
         rateButton.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("market://details?id=com.tamililquran.ift"));
+                    Uri.parse("market://details?id=in.iftchennai.tamilquran"));
             startActivity(intent);
         });
+    }
+
+    private void composeFeedbackEmail() {
+        Intent intent = new Intent(Intent.ACTION_SENDTO);
+        intent.setData(Uri.parse("mailto:" + getString(R.string.feedback_email)));
+        intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.feedback_subject));
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        }
     }
 
     private void setupThemeModeSpinner() {
