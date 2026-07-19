@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.tamilquran.ift"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "in.iftchennai.tamilquran"
@@ -53,6 +53,10 @@ dependencies {
     annotationProcessor("androidx.room:room-compiler:2.6.1")
 
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
+    implementation("androidx.media3:media3-exoplayer:1.10.1")
+    implementation("androidx.media3:media3-datasource:1.10.1")
+    implementation("androidx.media3:media3-database:1.10.1")
 
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")

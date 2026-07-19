@@ -1,158 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:orientation="vertical" 
     android:fadeScrollbars="false"
-    android:paddingLeft="2dp" 
-    android:paddingRight="2dp" 
-    
-    >
+    android:fillViewport="true">
 
-<LinearLayout 
-    android:id="@+id/LinearLayout01"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:scrollbars="vertical" >
-      <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Tamil Font Size :-"
-        android:textColor="@color/ift_on_surface"
-        android:textStyle="bold"  />
-
-   <SeekBar android:id="@+id/seek"
-        android:layout_width="326dp"
-        android:layout_height="wrap_content"
-        android:max="36"
-        android:progress="26"
-        />
-
-    <TextView android:id="@+id/progress"
-       	android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/ift_on_surface" />
-        
-      <TextView
-        android:id="@+id/textViewArabic"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Arabic Font Size :-"
-        android:textColor="@color/ift_on_surface"
-        android:textStyle="bold"  />
-
-   <SeekBar android:id="@+id/seekArabic"
-        android:layout_width="314dp"
-        android:layout_height="wrap_content"
-        android:max="36"
-        android:progress="26"
-        />
-
-    <TextView android:id="@+id/progressArabic"
-       	android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/ift_on_surface" />
-        
-    
- 
-
-    <TextView
-        android:id="@+id/textView1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Show :-"
-        android:textColor="@color/ift_on_surface"
-        android:textStyle="bold" />
-
-    <Switch
-        android:id="@+id/arabic_switch"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Arabic Text       :"
-        android:textColor="@color/ift_on_surface"
-        android:textStyle="italic" />
-
-    <Switch
-        android:id="@+id/tamil_switch"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Tamil Translation :"
-        android:textColor="@color/ift_on_surface"
-        android:textStyle="italic" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/settings_theme_mode"
-        android:textColor="@color/ift_on_surface"
-        android:textStyle="bold" />
-
-    <Spinner
-        android:id="@+id/themeModeSpinner"
+    <LinearLayout
+        android:id="@+id/LinearLayout01"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" />
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/settings_colors_temp"
-        android:textColor="@color/ift_on_surface"
-        android:textStyle="bold" />
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tamil Font Size"
+            android:textColor="@color/ift_on_surface"
+            android:textStyle="bold" />
 
-    <include
-        android:id="@+id/colorPrimaryRow"
-        layout="@layout/item_color_setting_row" />
+        <SeekBar
+            android:id="@+id/seek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:max="36"
+            android:progress="26" />
 
-    <include
-        android:id="@+id/colorSecondaryRow"
-        layout="@layout/item_color_setting_row" />
+        <TextView
+            android:id="@+id/progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:textColor="@color/ift_on_surface" />
 
-    <include
-        android:id="@+id/colorBackgroundRow"
-        layout="@layout/item_color_setting_row" />
+        <TextView
+            android:id="@+id/textViewArabic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Arabic Font Size"
+            android:textColor="@color/ift_on_surface"
+            android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/resetColorsButton"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/settings_reset_colors" />
+        <SeekBar
+            android:id="@+id/seekArabic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:max="36"
+            android:progress="26" />
 
-    <TextView android:id="@+id/TextView02" android:layout_height="wrap_content" android:layout_width="match_parent" android:textColor="@color/ift_text_primary" android:textStyle="bold"></TextView>
+        <TextView
+            android:id="@+id/progressArabic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:textColor="@color/ift_on_surface" />
 
-    <Button
-        android:id="@+id/websiteButton"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/settings_website" />
+        <TextView
+            android:id="@+id/textView1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Show"
+            android:textColor="@color/ift_on_surface"
+            android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/feedbackButton"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/settings_feedback" />
+        <Switch
+            android:id="@+id/arabic_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Arabic Text"
+            android:textColor="@color/ift_on_surface"
+            android:textStyle="italic" />
 
-<Button android:text="@string/rate_app" android:id="@+id/Button01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"></Button>
+        <Switch
+            android:id="@+id/tamil_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Tamil Translation"
+            android:textColor="@color/ift_on_surface"
+            android:textStyle="italic" />
 
-<TextView
-    android:id="@+id/TextView05"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_gravity="bottom|center"
-    android:gravity="bottom"
-    android:text="v3.4"
-    android:textColor="@color/ift_on_surface_variant" >
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_theme_mode"
+            android:textColor="@color/ift_on_surface"
+            android:textStyle="bold" />
 
-</TextView>
-</LinearLayout>
+        <Spinner
+            android:id="@+id/themeModeSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_audio"
+            android:textColor="@color/ift_on_surface"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/settings_audio_reciter"
+            android:textColor="@color/ift_on_surface" />
+
+        <Spinner
+            android:id="@+id/audioReciterSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/settings_audio_mode"
+            android:textColor="@color/ift_on_surface" />
+
+        <Spinner
+            android:id="@+id/audioModeSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/TextView02"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ift_text_primary"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/websiteButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_website" />
+
+        <Button
+            android:id="@+id/feedbackButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/settings_feedback" />
+
+        <Button
+            android:id="@+id/Button01"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/rate_app" />
+
+        <TextView
+            android:id="@+id/TextView05"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="v3.4"
+            android:textColor="@color/ift_on_surface_variant" />
+    </LinearLayout>
 </ScrollView>

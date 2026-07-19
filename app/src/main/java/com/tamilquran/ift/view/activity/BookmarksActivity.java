@@ -54,7 +54,7 @@ public class BookmarksActivity extends BaseDrawerActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new VerseListAdapter();
         adapter.setFontSizes(displaySettings.tamilFontSize, displaySettings.arabicFontSize);
-        adapter.setVerseActions(false, true, true, false, true, true);
+        adapter.setVerseActions(false, true, true, false, true, true, false);
         adapter.setOnVerseActionListener(this::performVerseAction);
         adapter.setOnVerseInteractionListener(new VerseListAdapter.OnVerseInteractionListener() {
             @Override

@@ -23,7 +23,7 @@
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/home_title"
-            android:padding="14dp"
+            android:padding="@dimen/ift_bottom_nav_icon_padding"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_toc_black"
             app:tint="@color/bottom_nav_item_color" />
@@ -35,7 +35,7 @@
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/menu_bookmark"
-            android:padding="14dp"
+            android:padding="@dimen/ift_bottom_nav_icon_padding"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_bookmark"
             app:tint="@color/bottom_nav_item_color" />
@@ -47,7 +47,7 @@
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/menu_settings"
-            android:padding="14dp"
+            android:padding="@dimen/ift_bottom_nav_icon_padding"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_settings_black_24dp"
             app:tint="@color/bottom_nav_item_color" />

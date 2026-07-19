@@ -7,6 +7,9 @@ import androidx.security.crypto.EncryptedSharedPreferences;
 import androidx.security.crypto.MasterKey;
 
 import com.tamilquran.ift.constants.PrefsKeys;
+import com.tamilquran.ift.audio.AudioPlaybackMode;
+import com.tamilquran.ift.audio.AudioReciter;
+import com.tamilquran.ift.audio.AudioSettings;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
@@ -77,6 +80,13 @@ public class PreferencesRepository {
         );
     }
 
+    public AudioSettings getAudioSettings() {
+        return new AudioSettings(
+                preferences.getString(PrefsKeys.AUDIO_RECITER_FOLDER, AudioReciter.DEFAULT_FOLDER),
+                preferences.getString(PrefsKeys.AUDIO_PLAYBACK_MODE, AudioPlaybackMode.DEFAULT)
+        );
+    }
+
     public void setArabicVisible(boolean visible) {
         preferences.edit().putBoolean(PrefsKeys.ARABIC_SWITCH, visible).apply();
     }
@@ -91,6 +101,19 @@ public class PreferencesRepository {
 
     public void setArabicFontSize(int size) {
         preferences.edit().putInt(PrefsKeys.ARABIC_FONT_SIZE, Math.max(10, size)).apply();
+    }
+
+    public void setAudioReciterFolder(String folder) {
+        preferences.edit()
+                .putString(PrefsKeys.AUDIO_RECITER_FOLDER,
+                        AudioReciter.findByFolder(folder).getFolder())
+                .apply();
+    }
+
+    public void setAudioPlaybackMode(String mode) {
+        preferences.edit()
+                .putString(PrefsKeys.AUDIO_PLAYBACK_MODE, AudioPlaybackMode.normalize(mode))
+                .apply();
     }
 
     public void saveLastRead(int sura, int listPosition) {

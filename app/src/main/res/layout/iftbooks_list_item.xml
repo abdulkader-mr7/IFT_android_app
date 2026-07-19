@@ -70,21 +70,25 @@
 
                 <ImageButton
                     android:id="@+id/downloadbutton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="@dimen/ift_icon_button_size"
+                    android:layout_height="@dimen/ift_icon_button_size"
                     android:background="@android:color/transparent"
                     android:contentDescription="@string/cd_download_book"
+                    android:padding="@dimen/ift_icon_button_padding"
+                    android:scaleType="centerInside"
                     android:src="@mipmap/ic_file_download_black_36dp"
                     app:tint="@color/ift_icon_tint" />
 
                 <ImageButton
                     android:id="@+id/deletebutton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="@dimen/ift_icon_button_size"
+                    android:layout_height="@dimen/ift_icon_button_size"
                     android:layout_gravity="right"
                     android:background="@android:color/transparent"
                     android:contentDescription="@string/cd_delete_book"
-                    android:paddingLeft="30dp"
+                    android:layout_marginStart="8dp"
+                    android:padding="@dimen/ift_icon_button_padding"
+                    android:scaleType="centerInside"
                     android:src="@mipmap/ic_delete_forever_black_36dp"
                     app:tint="@color/ift_icon_tint" />
             </LinearLayout>

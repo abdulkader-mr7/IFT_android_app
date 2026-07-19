@@ -2,6 +2,10 @@ package com.tamilquran.ift.controller;
 
 import com.tamilquran.ift.model.preference.PreferencesRepository;
 import com.tamilquran.ift.model.preference.ThemePreferences;
+import com.tamilquran.ift.audio.AudioReciter;
+import com.tamilquran.ift.audio.AudioSettings;
+
+import java.util.List;
 
 public class SettingsController {
 
@@ -43,11 +47,23 @@ public class SettingsController {
         return repository.getThemePreferences();
     }
 
-    public void setThemeMode(String mode) {
-        repository.getThemePreferences().setThemeMode(mode);
+    public AudioSettings getAudioSettings() {
+        return repository.getAudioSettings();
     }
 
-    public void clearCustomColors() {
-        repository.getThemePreferences().clearCustomColors();
+    public List<AudioReciter> getAudioReciters() {
+        return AudioReciter.all();
+    }
+
+    public void setAudioReciterFolder(String folder) {
+        repository.setAudioReciterFolder(folder);
+    }
+
+    public void setAudioPlaybackMode(String mode) {
+        repository.setAudioPlaybackMode(mode);
+    }
+
+    public void setThemeMode(String mode) {
+        repository.getThemePreferences().setThemeMode(mode);
     }
 }

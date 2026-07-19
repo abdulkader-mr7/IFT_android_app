@@ -75,7 +75,7 @@ public class SearchResultActivity extends BaseDrawerActivity {
         adapter = new VerseListAdapter();
         adapter.setHighlightQuery(query);
         adapter.setFontSizes(displaySettings.tamilFontSize, displaySettings.arabicFontSize);
-        adapter.setVerseActions(true, false, false, false, true, true);
+        adapter.setVerseActions(true, false, false, false, true, true, false);
         adapter.setOnVerseActionListener(this::performVerseAction);
         adapter.setOnVerseInteractionListener(new VerseListAdapter.OnVerseInteractionListener() {
             @Override

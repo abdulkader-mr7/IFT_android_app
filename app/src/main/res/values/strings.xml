@@ -27,14 +27,12 @@
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
-    <string name="settings_colors_temp">Colors (temp team preview)</string>
-    <string name="settings_color_primary">Primary</string>
-    <string name="settings_color_secondary">Secondary</string>
-    <string name="settings_color_background">Background</string>
-    <string name="settings_pick_color">Pick</string>
-    <string name="settings_reset_colors">Reset to defaults</string>
-    <string name="settings_invalid_color">Invalid hex color</string>
-    <string name="settings_website">Website</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_audio_reciter">Reciter</string>
+    <string name="settings_audio_mode">Audio mode</string>
+    <string name="settings_audio_stream_cache">Stream + cache</string>
+    <string name="settings_audio_stream_only">Stream only</string>
+    <string name="settings_website">Visit IFT</string>
     <string name="settings_feedback">Feedback</string>
     <string name="feedback_email">iftchennai12@gmail.com</string>
     <string name="feedback_subject">IFT Android App Feedback</string>
@@ -44,6 +42,10 @@
         <item>@string/settings_theme_system</item>
         <item>@string/settings_theme_light</item>
         <item>@string/settings_theme_dark</item>
+    </string-array>
+    <string-array name="settings_audio_modes">
+        <item>@string/settings_audio_stream_cache</item>
+        <item>@string/settings_audio_stream_only</item>
     </string-array>
     <string name="added_favourite">பிடித்தவையில் சேர்க்கப்பட்டது</string>
     <string name="deleted">நீக்கப்பட்டது</string>
@@ -103,6 +105,22 @@
     <string name="menu_share_with">பகிர்</string>
     <string name="share_empty">பகிர எதுவும் இல்லை.</string>
     <string name="share_no_apps">பகிர்வதற்கான பயன்பாடு கிடைக்கவில்லை.</string>
+    <string name="audio_play">ஒலி இயக்கு</string>
+    <string name="audio_pause">இடைநிறுத்து</string>
+    <string name="audio_resume">தொடர்</string>
+    <string name="audio_stop">நிறுத்து</string>
+    <string name="audio_close">ஒலியை மூடு</string>
+    <string name="audio_previous">முந்தைய ஆயத்</string>
+    <string name="audio_next">அடுத்தது</string>
+    <string name="audio_loading">ஒலி ஏற்றப்படுகிறது %1$d:%2$d</string>
+    <string name="audio_playing">ஒலி இயங்குகிறது %1$d:%2$d</string>
+    <string name="audio_paused">ஒலி இடைநிறுத்தப்பட்டது %1$d:%2$d</string>
+    <string name="audio_error">ஒலியை இயக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="audio_no_previous">இந்த ஸூராவில் முந்தைய ஆயத் இல்லை.</string>
+    <string name="audio_no_next">இந்த ஸூராவில் அடுத்த ஆயத் இல்லை.</string>
+    <string name="sura_end_title">ஸூரா முடிந்தது</string>
+    <string name="sura_end_next_prompt">அடுத்த ஸூராவுக்குச் செல்லவா?</string>
+    <string name="sura_end_next_action">அடுத்த ஸூரா</string>
 
     <string-array name="verse_actions">
         <item>புத்தகக்குறி</item>

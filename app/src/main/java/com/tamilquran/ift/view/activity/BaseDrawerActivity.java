@@ -4,12 +4,15 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.FrameLayout;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -36,7 +39,7 @@ public abstract class BaseDrawerActivity extends BaseActivity {
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        configureToolbarBranding(toolbar);
+        configureToolbarBranding();
 
         contentFrame = findViewById(R.id.activity_frame);
         bottomNav = findViewById(R.id.bottomNav);
@@ -68,39 +71,46 @@ public abstract class BaseDrawerActivity extends BaseActivity {
         ViewCompat.requestApplyInsets(bottomNav);
     }
 
-    private void configureToolbarBranding(Toolbar toolbar) {
-        if (isTopLevelScreen()) {
-            toolbar.setLogo(R.mipmap.ic_launcher);
-            toolbar.setNavigationIcon(null);
-            toolbar.setTitleMarginStart(dpToPx(8));
-            if (getSupportActionBar() != null) {
-                getSupportActionBar().setDisplayShowTitleEnabled(true);
-                getSupportActionBar().setTitle(R.string.app_name);
-            }
+    private void configureToolbarBranding() {
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar == null) {
             return;
         }
 
-        toolbar.setLogo(null);
-        toolbar.setTitle("");
-        toolbar.setNavigationIcon(R.mipmap.ic_launcher);
-        toolbar.setNavigationOnClickListener(v -> finish());
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        if (isTopLevelScreen()) {
+            actionBar.setDisplayHomeAsUpEnabled(false);
+            actionBar.setDisplayShowHomeEnabled(true);
+            actionBar.setDisplayUseLogoEnabled(true);
+            actionBar.setLogo(R.mipmap.ic_launcher);
+            actionBar.setDisplayShowTitleEnabled(true);
+            actionBar.setTitle(R.string.app_name);
+            return;
         }
+
+        actionBar.setDisplayShowHomeEnabled(true);
+        actionBar.setDisplayUseLogoEnabled(false);
+        actionBar.setDisplayHomeAsUpEnabled(true);
+        actionBar.setHomeAsUpIndicator(R.mipmap.ic_launcher);
+        actionBar.setDisplayShowTitleEnabled(false);
     }
 
     protected boolean isTopLevelScreen() {
         return false;
     }
 
-    private int dpToPx(int dp) {
-        return Math.round(dp * getResources().getDisplayMetrics().density);
-    }
-
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         ThemeHelper.applyToolbarStyle(this);
         return super.onPrepareOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == android.R.id.home && !isTopLevelScreen()) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     protected void setupBottomNavigation(int selectedItemId) {

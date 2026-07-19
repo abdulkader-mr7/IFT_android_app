@@ -49,23 +49,34 @@
             android:orientation="horizontal">
 
             <ImageButton
+                android:id="@+id/btnAudio"
+                android:layout_width="@dimen/ift_icon_button_size"
+                android:layout_height="@dimen/ift_icon_button_size"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/audio_play"
+                android:padding="@dimen/ift_icon_button_padding"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_play_arrow"
+                app:tint="@color/ift_text_secondary" />
+
+            <ImageButton
                 android:id="@+id/btnBookmark"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/ift_icon_button_size"
+                android:layout_height="@dimen/ift_icon_button_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/menu_bookmark"
-                android:padding="6dp"
+                android:padding="@dimen/ift_icon_button_padding"
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_bookmark"
                 app:tint="@color/bookmark_icon_tint" />
 
             <ImageButton
                 android:id="@+id/btnRemove"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/ift_icon_button_size"
+                android:layout_height="@dimen/ift_icon_button_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/menu_delete"
-                android:padding="6dp"
+                android:padding="@dimen/ift_icon_button_padding"
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_delete_forever_black_36dp"
                 app:tint="@color/ift_text_secondary"
@@ -73,11 +84,11 @@
 
             <ImageButton
                 android:id="@+id/btnEdit"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/ift_icon_button_size"
+                android:layout_height="@dimen/ift_icon_button_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/bookmark_edit_name"
-                android:padding="6dp"
+                android:padding="@dimen/ift_icon_button_padding"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_edit"
                 app:tint="@color/ift_text_secondary"
@@ -85,33 +96,33 @@
 
             <ImageButton
                 android:id="@+id/btnGoto"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/ift_icon_button_size"
+                android:layout_height="@dimen/ift_icon_button_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/menu_go_to"
-                android:padding="6dp"
+                android:padding="@dimen/ift_icon_button_padding"
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_arrow_forward"
                 app:tint="@color/ift_text_secondary" />
 
             <ImageButton
                 android:id="@+id/btnShare"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/ift_icon_button_size"
+                android:layout_height="@dimen/ift_icon_button_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/menu_share"
-                android:padding="6dp"
+                android:padding="@dimen/ift_icon_button_padding"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_menu_share"
                 app:tint="@color/ift_text_secondary" />
 
             <ImageButton
                 android:id="@+id/btnCopy"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/ift_icon_button_size"
+                android:layout_height="@dimen/ift_icon_button_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/menu_copy"
-                android:padding="6dp"
+                android:padding="@dimen/ift_icon_button_padding"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_copy"
                 app:tint="@color/ift_text_secondary" />
