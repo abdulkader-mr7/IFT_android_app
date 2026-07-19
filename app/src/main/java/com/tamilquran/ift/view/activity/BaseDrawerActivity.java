@@ -81,7 +81,7 @@ public abstract class BaseDrawerActivity extends BaseActivity {
             actionBar.setDisplayHomeAsUpEnabled(false);
             actionBar.setDisplayShowHomeEnabled(true);
             actionBar.setDisplayUseLogoEnabled(true);
-            actionBar.setLogo(R.mipmap.ic_launcher);
+            actionBar.setLogo(R.drawable.ic_toolbar_logo);
             actionBar.setDisplayShowTitleEnabled(true);
             actionBar.setTitle(R.string.app_name);
             return;
@@ -90,7 +90,7 @@ public abstract class BaseDrawerActivity extends BaseActivity {
         actionBar.setDisplayShowHomeEnabled(true);
         actionBar.setDisplayUseLogoEnabled(false);
         actionBar.setDisplayHomeAsUpEnabled(true);
-        actionBar.setHomeAsUpIndicator(R.mipmap.ic_launcher);
+        actionBar.setHomeAsUpIndicator(R.drawable.ic_toolbar_logo);
         actionBar.setDisplayShowTitleEnabled(false);
     }
 
