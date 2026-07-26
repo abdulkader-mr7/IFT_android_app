@@ -53,9 +53,18 @@ sdk.dir=/path/to/Android/sdk
 
 Build verified: debug APK and unit tests pass.
 
+## Production Release
+
+Production signing and Play Store bundle instructions are documented in:
+
+- `docs/PRODUCTION_SETUP.md`
+- `docs/RELEASE_CHECKLIST.md`
+- `docs/RELEASE_ARTIFACTS.md`
+- `docs/SIGNING_KEY_RECOVERY.md`
+
 ## Application ID
 
-`com.tamilquran.ift`
+`in.iftchennai.tamilquran`
 
 ## API Endpoints (HTTP)
 

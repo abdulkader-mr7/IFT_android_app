@@ -1,6 +1,26 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+val releaseKeystorePropertiesFile = rootProject.file("release-keystore.properties")
+val releaseKeystoreProperties = Properties().apply {
+    if (releaseKeystorePropertiesFile.exists()) {
+        releaseKeystorePropertiesFile.inputStream().use(::load)
+    }
+}
+
+fun releaseSigningProperty(name: String): String? =
+    releaseKeystoreProperties.getProperty(name)
+        ?: providers.environmentVariable(name).orNull
+
+val hasReleaseSigningConfig = listOf(
+    "IFT_RELEASE_STORE_FILE",
+    "IFT_RELEASE_STORE_PASSWORD",
+    "IFT_RELEASE_KEY_ALIAS",
+    "IFT_RELEASE_KEY_PASSWORD"
+).all { !releaseSigningProperty(it).isNullOrBlank() }
 
 android {
     namespace = "com.tamilquran.ift"
@@ -15,9 +35,23 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (hasReleaseSigningConfig) {
+            create("release") {
+                storeFile = rootProject.file(releaseSigningProperty("IFT_RELEASE_STORE_FILE")!!)
+                storePassword = releaseSigningProperty("IFT_RELEASE_STORE_PASSWORD")!!
+                keyAlias = releaseSigningProperty("IFT_RELEASE_KEY_ALIAS")!!
+                keyPassword = releaseSigningProperty("IFT_RELEASE_KEY_PASSWORD")!!
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasReleaseSigningConfig) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

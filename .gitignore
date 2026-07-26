@@ -13,3 +13,9 @@ local.properties
 .externalNativeBuild
 .cxx
 app/build
+
+# Release signing secrets and generated store artifacts.
+release-keystore.properties
+keystores/*.jks
+keystores/*.keystore
+keystores/*.p12
