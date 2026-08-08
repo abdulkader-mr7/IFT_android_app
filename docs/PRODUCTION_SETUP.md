@@ -7,10 +7,10 @@ This project is configured to build a signed Android App Bundle for Google Play.
 - App name: IFT Tamil Quran
 - Application ID: `in.iftchennai.tamilquran`
 - Namespace: `com.tamilquran.ift`
-- Current version code: `5`
+- Current version code: `6`
 - Current version name: `2.0.0`
 - Minimum Android version: API 26
-- Target Android version: API 35
+- Target Android version: API 36
 
 ## Release Signing
 
@@ -34,6 +34,20 @@ The Gradle release build also accepts the same values as environment variables, 
 - Release AAB output: `app/build/outputs/bundle/release/app-release.aab`
 
 Keep both the JKS file and the passwords backed up securely. Losing the upload key can block future app updates unless Play App Signing key reset is available for the app.
+
+Create a password-protected backup zip for cloud storage:
+
+```bash
+scripts/backup-release-secrets.sh
+```
+
+Restore release signing files from a backup zip:
+
+```bash
+scripts/restore-release-secrets.sh path/to/ift-release-secrets.zip
+```
+
+Keep the zip password somewhere separate from the cloud account where the backup zip is stored. Do not share the zip link and the password through the same channel.
 
 ## Production Build Commands
 

@@ -19,3 +19,4 @@ release-keystore.properties
 keystores/*.jks
 keystores/*.keystore
 keystores/*.p12
+release-secrets-backups/
